@@ -1,75 +1,85 @@
 # Architecture
 
-## Static workspace
+## Pages
 
-The entry page now adapts the actual Nerfies template (upstream commit
-657409a62d59a93163872c0e4921cf651b987810), with its original Bulma and
-template CSS served locally. Its analytics and remote scripts/fonts are omitted.
-`src/paper.js` renders genuine teaser overlays and stage comparisons.
-The detailed correction viewer is retained at `explore.html`. Vite builds both
-HTML entries. Template/adapted paper-page licensing is CC BY-SA 4.0, with
-attribution in the footer and `public/template/NOTICE.md`; other licenses remain
-separate. No Nerfies research imagery or publication text is used.
+- `index.html`: the project page, adapted from the Nerfies template (upstream
+  commit 657409a62d59a93163872c0e4921cf651b987810). Template CSS is served
+  locally; analytics and remote fonts are removed. Licence: CC BY-SA 4.0, see
+  `public/template/NOTICE.md`. `src/paper.js` draws the example overlays.
+- `explore.html`: the assisted digitizer (`src/main.js`).
 
-Design references: Stanford's archived CS224N summary instructions
-(https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1214/project/project-summary-instructions-2021.pdf)
-recommend a readable image and concise research pitch. MIT digital accessibility
-guidance (https://accessibility.mit.edu/digital-accessibility/) recommends logical
-headings and meaningful alternative text. These inform presentation/accessibility;
-they are not university-wide publication-demo requirements. The user explicitly
-selected Nerfies as the page template.
+Vite builds both pages into `dist` with relative asset paths (`base: "./"`), so
+the site works under any sub-path, such as GitHub Pages.
 
-Vite builds a browser application into `dist`. Vanilla JavaScript and SVG keep
-the bundle small and the original Next.js research tuner independent. The demo
-lives entirely under `demo/`; it does not alter the Python implementation.
-Example JSON records identify their source artifacts and coordinate system.
-SVG overlays use each image's native viewBox coordinates, not inferred display
-pixel positions. Component-level net drawings visualize membership; they do
-not assert a newly recovered pin identity or trace an actual wire route.
+## In-browser pipeline
 
-The original example and the editable working copy are separate. Label and
-membership corrections update the working copy, with undo/reset. Reference
-annotations, where available, are a separate comparison view. Structural text
-and JSON exports describe the selected data version. There is no SPICE export:
-values and device models are not recovered by the published method.
+All processing runs in a module Web Worker (`src/pipeline.worker.js`). The page
+talks to it through `src/pipeline.js`, which runs one request at a time.
 
-Images selected for upload use local browser object URLs and are never sent
-to an external service. Refreshing the application clears session edits.
-There is no analytics, image storage service or third-party inference API.
+| Stage | Runtime | Code |
+| --- | --- | --- |
+| Image loading | Pyodide 0.27.7, OpenCV 4.10 | `py/assist.py` `load_image` |
+| Components | ONNX Runtime Web 1.20.1 (WebAssembly) | YOLO26m-OBB, exported by `scripts/export_model.py`; letterbox and decoding in `assist.py` |
+| Wires | Pyodide | `benchmark/join_eval_134.detect_wires`, configuration `best_candidate_v4` |
+| Connections | Pyodide | `run_strategy("scale_completion")` |
 
-The current editor changes component labels and component-level net memberships;
-it can create empty nets, but cannot relocate wire endpoints or junctions.
-Full raw pin-level output remains available as evidence. Threshold and post-close
-views show actual ROI crops without full-image overlays; their origins are
-recorded in example provenance. No skeleton stage is claimed.
+`scripts/bundle-python.mjs` zips the repository modules that these stages
+import, unchanged, together with `py/assist.py` (the browser entry points) and
+a scikit-image stub. The stub is safe because `skeletonize` is only reached in
+the `skeleton` extraction mode, and the deployed configuration uses `component`.
 
-## Future inference service
+`scripts/vendor-runtime.mjs` copies the Pyodide core, the needed packages and
+the ONNX Runtime files into `public/`, checking every package against the
+SHA-256 in `pyodide-lock.json`. The site loads no code from a CDN. The detector
+(86 MB) is kept in Cache Storage after the first download.
 
-The existing FastAPI tuner (`wire_detection.api.server:app`, normally port
-8000) is a research interface based on registered datasets and image indices.
-Its netlist route is not a public, stateless arbitrary-upload API. Do not expose
-it directly as an unauthenticated production upload endpoint.
+If Pyodide hits a fatal error, the page replaces the worker and reloads the
+image for the next request.
 
-Full inference needs Python >=3.13, OpenCV, NumPy, SciPy, scikit-image,
-scikit-learn, Ultralytics/PyTorch and the separately obtained trained YOLO OBB
-checkpoint (`models/component_detection/yolo26m_obb_16class_aug.pt`, about 48 MB).
-Detection can run on CPU; GPU inference is optional. No latency or RAM promise
-is made because a public inference service has not been profiled here.
+## Equivalence checks
 
-A future adapter should run actual model component detection, local-median
-component masking, ROI cropping, deployed wire extraction, and
-`run_strategy("scale_completion", ...)` with the shared component-assignment
-implementation. Return typed components, coordinate transforms, line segments,
-pins and nets, with warnings and configuration provenance. Do not substitute
-annotated boxes when detection fails. Limit file bytes, decoded dimensions,
-concurrency and request duration, isolate worker execution, restrict origins,
-and delete temporary uploads after completion. Model license terms must be
-checked before offering a hosted service.
+- `tests/pyodide-equivalence.mjs`: on every example, Pyodide wires, nodes and
+  pins equal the native output (`raw.json`), the pair counts equal the paper's,
+  and the JavaScript scorer equals the Python one.
+- `scripts/check_detector.py`: ONNX plus the browser decoding equals
+  `YOLO(.pt).predict` vertex for vertex. Both sides use the same decoded image,
+  so this does not cover the colour JPEG decode difference noted in the README.
 
-Vercel/Cloudflare static hosting handles the initial workspace. Python/PyTorch
-is a separate service decision, requiring resource profiling and hosting
-approval. No paid service is part of the current implementation.
+## Workflow state
 
-The repository model card labels the fine-tuned YOLO weights AGPL-3.0;
-that is separate from the MIT pipeline code and CC BY dataset assets.
-The static application neither ships nor executes these weights.
+`src/workflow.js` is pure and unit-tested. Each stage keeps the automatic output
+next to the working copy, with undo and reset. Editing an earlier stage marks
+later stages stale; they re-run when the user moves forward. A stage result is
+applied only if the inputs it ran on are still current, and the page locks its
+controls while a stage runs.
+
+The first automatic result is kept for export, even after re-runs. Corrections
+on layers that a re-run replaced stay in the correction log.
+
+Component-level nets are numbered n1..nK: nets with more parts first, then
+nets that reach only text, junction or crossover boxes, which are not listed.
+
+## Export
+
+The JSON export holds the automatic and the corrected versions, the correction
+counts, the review time and, for examples, the F1 against the reference.
+Coordinates are in the working frame; `source.scale` maps them back to the
+original image. The netlist is structural: which parts share a net. No values,
+device models or simulation are claimed.
+
+## Privacy
+
+Images never leave the browser. There is no analytics, server or third-party
+API. Refreshing the page clears the session.
+
+## Hosting
+
+`.github/workflows/demo-pages.yml` builds the site, downloads the checkpoint at
+a pinned Hugging Face revision, checks its SHA-256, exports the ONNX model, runs
+all tests and deploys to GitHub Pages. The model is never committed.
+
+## Licences
+
+Pipeline code: MIT. Detector weights: AGPL-3.0 (`docs/model-card.md`); the site
+serves them next to this public source. Example images and boxes: CC BY 4.0;
+reference data: CC BY-SA 4.0 (`public/examples/ATTRIBUTION.md`).

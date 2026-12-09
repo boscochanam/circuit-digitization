@@ -1,85 +1,109 @@
-# Circuit Digitization workspace
+# Circuit Digitization demo
 
-Nerfies-template project page and interactive companion to [the IEEE Access paper](https://doi.org/10.1109/ACCESS.2026.3758721).
+Project page and in-browser assisted digitizer for
+[the IEEE Access paper](https://doi.org/10.1109/ACCESS.2026.3758721).
 Code archive: [Zenodo](https://doi.org/10.5281/zenodo.21274158).
+
+The demo runs the paper's own pipeline in the browser. Nothing is uploaded.
+
+- **Components:** the fine-tuned YOLO26m-OBB detector, exported to ONNX and
+  run with ONNX Runtime Web (WebAssembly).
+- **Wires and connections:** the repository's Python code
+  (`benchmark/join_eval_134.detect_wires`, `run_strategy("scale_completion")`)
+  run unchanged in Pyodide in a Web Worker.
+
+The pipeline runs end to end without help. After each stage the user can stop
+and correct it before the next stage re-runs:
+
+1. **Components:** check the detections, draw missing boxes, delete or relabel
+   wrong ones.
+2. **Wires:** add, move or delete wire segments. Dangling ends are marked.
+3. **Connections:** add a part to a net, take it out, or start a new net.
+4. **Export:** JSON with the automatic and the corrected versions side by side,
+   the list of corrections and the review time, plus a plain netlist.
+
+Bundled examples also show the component-pair F1 against the reference
+connectivity, before and after corrections.
 
 ## Run locally
 
-Requires Node.js 22 or later and npm. From this directory:
+Requires Node.js 22 or later.
 
 ```sh
 npm ci
+python scripts/export_model.py   # optional: detector for uploads (needs ultralytics)
 npm run dev -- --host 127.0.0.1
 ```
 
-Open the URL printed by Vite for the paper page: title/authors/resources,
-teaser, summary, method, interactive examples, results and BibTeX.
-The detailed correction viewer is at `/explore.html`, linked from that page.
-Use an example, switch pipeline stages and
-overlays, select a component, and edit labels or net membership in the inspector.
-Undo and reset restore edits. Exported connectivity is structural, with no
-inferred electrical values or simulation guarantee. Corrections are browser
-session edits introduced by this demo, not outputs of the published algorithm.
-Uploads are local previews; there is no live inference service in this version.
+`npm run dev` and `npm run build` first bundle the repository's Python files
+into `public/py/` and copy the Pyodide and ONNX Runtime files into
+`public/pyodide/` and `public/ort/`. Each Pyodide package is checked against
+the SHA-256 in `pyodide-lock.json`. The site loads no code from a CDN.
+
+`export_model.py` downloads the checkpoint at a pinned Hugging Face revision,
+checks its SHA-256 and writes `public/models/component-detector.onnx`. Without
+it, the examples still work with the dataset's boxes, but uploads cannot run
+detection. The model is never committed.
+
+## Tests
 
 ```sh
-npm test
-npm run build
-npm run preview -- --host 127.0.0.1
+npm test                 # workflow, metrics and example data (node --test)
+npm run test:pyodide     # Pyodide output equals the native pipeline output
+python scripts/check_detector.py   # ONNX + browser decode equals YOLO(.pt).predict
+npm run test:browser     # Playwright: full guided flow, desktop and mobile
+python scripts/validate_examples.py   # from the repository root: example hashes
 ```
 
-Run `npm run test:browser` against the local development server on port 5173.
-Set `DEMO_URL` if Vite selects another port. Run `npx playwright install chromium`
-once if Chromium is missing, or set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to an
-existing compatible browser. Browser tests do not require production hosting.
+`test:pyodide` checks wires, nodes and pins against the native output for every
+example, the paper's per-image counts, and the JavaScript F1 against the Python
+scorer. `check_detector.py` compares box vertices and classes with Ultralytics.
+`test:browser` runs against `DEMO_URL` (default `http://127.0.0.1:4173/`, the
+port of `npm run preview`).
+
+## Fidelity notes
+
+- Uploads follow the held-out protocol of the paper (`cghd_eval.py`): wires run
+  on the grayscale image with the long side resized to 1024 px, also when the
+  image is smaller; the detector runs on the full-resolution colour image at
+  `imgsz=1024`, confidence 0.5. Benchmark examples run at their own size, as in
+  the 31-image evaluation.
+- Pyodide's OpenCV decodes colour JPEGs slightly differently from a native
+  build, so on JPEG uploads a few detector boxes or scores can differ from a
+  native run. Grayscale decoding, which feeds the wire stage, matches.
+- PNG and JPEG only. Transparent PNG backgrounds are flattened onto white;
+  opaque images are unchanged. Images above 40 megapixels are refused.
+- scikit-image is replaced by an import stub. It is only used by the skeleton
+  extraction mode, and the deployed configuration uses component mode.
+- The "Detector" start on the examples runs on the bundled 704 px copies, not
+  the original photographs behind the paper's 0.602, so its scores are not
+  comparable with that figure.
+- Output is structural connectivity. No component values are recovered, and no
+  simulation is claimed.
 
 ## Example evidence
 
-The three bundled inputs range from a simple resistor loop to a dense transistor
-circuit. Boxes and component classes are dataset annotations; wires and nets are
-uncorrected outputs of the actual CPU pipeline, conditioned on those boxes.
-They do not demonstrate automatic component detection. The supplied reference
-connectivity remains separate. Full raw nodes and pins are available alongside
-the component-membership view used by the editor.
-
-From the repository root, check asset hashes, geometry and projection with:
-
-```sh
-python demo/scripts/validate_examples.py
-```
-
-To regenerate examples, use the research Python environment and
-`python demo/scripts/extract_examples.py --data-repo PATH_TO_LOCAL_DATA_CHECKOUT`.
-This requires the matching image export already on disk; there is no automatic
-dataset download. Exact sources, settings and licensing are in
+The three examples range from a simple resistor loop to a dense transistor
+circuit. Boxes and classes are dataset annotations; wires and nets are the
+uncorrected output of the pipeline on those boxes. Regenerate them with
+`python demo/scripts/extract_examples.py --data-repo PATH` from the research
+environment. Sources, settings and licences are in
 `public/examples/ATTRIBUTION.md` and `provenance.json`.
 
 ## Hosting
 
-Bosco can import the `ui` branch in Vercel or Cloudflare Pages. Set the project
-root directory to `demo`, framework to Vite, build command to `npm run build`,
-and output directory to `dist`. No secrets, paid APIs, database, GPU or Python
-server are needed. Use the host's default HTTPS and attach the desired subdomain.
-No deployment has been created by this work.
+`.github/workflows/demo-pages.yml` builds the site, exports the detector,
+runs every test above and deploys to GitHub Pages. Enable it once in the
+repository settings (Pages, Source: GitHub Actions). The site is fully static:
+no server, secrets, database or GPU.
 
-Carry the example attribution files into every hosted build. See the on-screen
-provenance and `public/examples/` for exact asset origins and modifications.
-The code's MIT license does not replace the dataset's image licenses.
-Before public release, resolve the historical Roboflow export provenance noted
-in `public/examples/ATTRIBUTION.md`, or regenerate traceable derivatives directly
-from the original CC BY dataset. The current examples are available for local
-review; their export history has not been independently cleared.
+## Licences
 
-## Further reading
+The pipeline code is MIT. The detector weights are AGPL-3.0 (see
+`docs/model-card.md`); the hosted page serves them together with this public
+source. Example images and boxes are CC BY 4.0, reference data CC BY-SA 4.0.
+The adapted Nerfies template is CC BY-SA 4.0 (`public/template/NOTICE.md`).
 
-Validation on 2026-12-09: production build passed, 23 unit/data tests passed,
-example hash/geometry/projection validation passed, and Chromium interaction
-checks passed for selection, safe label editing, net creation/membership,
-undo/reset, reference separation, exports, actual preprocessing masks,
-light/dark themes, mobile layout and local upload preview. Screenshots were
-visually inspected at desktop and mobile widths. Endpoint/junction relocation
-and live model inference are not implemented in this version.
-
-- [Repository audit](docs/REPOSITORY_AUDIT.md): method, evidence and licenses.
-- [Architecture](docs/ARCHITECTURE.md): data boundaries and backend requirements.
+- [Repository audit](docs/REPOSITORY_AUDIT.md): method, evidence and licences.
+- [Architecture](docs/ARCHITECTURE.md): how the browser pipeline is built.
 - [Issues](docs/ISSUES.md): discrepancies and remaining work.

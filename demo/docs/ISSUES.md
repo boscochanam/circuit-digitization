@@ -2,6 +2,17 @@
 
 2026-12-09, `ui` branch at inspected commit `2479a450c4813e78ff05863ebb96125f1ce47bd6`. Findings describe existing research/API paths; they are not claims that the concurrently built static demo contains these defects. No code fixes were made in this audit. P1 blocks the affected demo claim or hosted feature; P2 is reproducibility/correctness follow-up; P3 is maintenance.
 
+## Status after the in-browser pipeline (2026-12-09)
+
+This audit predates the assisted digitizer. Since then the demo runs the real
+detector (ONNX) and the repository's wire and join code (Pyodide) in the browser,
+with equivalence tests against the native pipeline. That resolves the demo side
+of the first P1 below: uploads now run real inference, and no annotation is
+substituted when detection is used. The research API findings still stand.
+The weights are now served publicly next to the source (see the licence P1).
+Known demo deviations: colour JPEG decoding under Pyodide can shift a few
+detector boxes; WebP uploads are not accepted.
+
 ## P1: Inference Claims Must Match The Actual Path
 
 Evidence: `wire_detection/api/routes/process.py:_run_preset_pipeline`, `api/routes/netlist.py:_build_netlist_data`, `data/dataset.py:203,268`. Both routes use registry-loaded component annotations; neither calls the model loader, despite `defaults.yaml` selecting `source: model`. The API is dataset-indexed and has no upload-inference route. Missing annotations allow unoccluded wire processing and empty structural results.

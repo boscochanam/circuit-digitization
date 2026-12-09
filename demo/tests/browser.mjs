@@ -1,231 +1,134 @@
-import { chromium } from "@playwright/test";
+// End-to-end check of the assisted workflow in Chromium: a benchmark example through
+// every step with corrections, the export, themes and phone width, and (when the
+// detector model is present) the detector path.
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { base, launch } from "./launch.mjs";
 
-const baseURL = process.env.DEMO_URL || "http://127.0.0.1:5173";
-const installed =
-  process.env.LOCALAPPDATA &&
-  join(
-    process.env.LOCALAPPDATA,
-    "ms-playwright/chromium-1255/chrome-win64/chrome.exe",
-  );
-const executablePath =
-  process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-  (installed && existsSync(installed) ? installed : undefined);
-const artifacts = new URL("../test-results/", import.meta.url);
-await mkdir(artifacts, { recursive: true });
-const browser = await chromium.launch({ executablePath, headless: true });
-const context = await browser.newContext({
-  viewport: { width: 1440, height: 1000 },
-  acceptDownloads: true,
-});
-const page = await context.newPage();
+const out = "test-results/";
+await mkdir(out, { recursive: true });
+const browser = await launch();
 const errors = [];
-page.on("pageerror", (error) => errors.push(error.message));
-const screenshot = (name) =>
-  page.screenshot({
-    path: new URL(name, artifacts).pathname.replace(/^\/([A-Za-z]:)/, "$1"),
-    fullPage: true,
-  });
-async function downloadJSON() {
-  const waiting = page.waitForEvent("download");
-  await page.locator("#json").click();
-  const downloaded = await waiting;
-  return JSON.parse(await readFile(await downloaded.path(), "utf8"));
-}
-async function sameMembers(expected, actual) {
-  assert.deepEqual(
-    actual.map((n) => ({ id: n.id, members: [...n.members].sort() })),
-    expected.map((n) => ({ id: n.id, members: [...n.members].sort() })),
-  );
-}
 try {
-  await page.goto(`${baseURL}/explore.html`);
-  await page
-    .locator("#component option")
-    .first()
-    .waitFor({ state: "attached" });
-  const response = await context.request.get(`${baseURL}/examples/index.json`);
-  assert.equal(response.status(), 200);
-  const examples = await response.json();
-  assert.ok(examples.length >= 3, "Real gallery examples must load");
-  await page.locator("#gallery .example").first().click();
-  const source = examples[0];
-  assert.equal(await page.locator("#title").textContent(), source.title);
-  assert.match(
-    await page.locator("#source-note").textContent(),
-    /Annotated components.*predicted wires & nets/i,
-  );
-  assert.equal(
-    await page.locator("#output svg").getAttribute("viewBox"),
-    `0 0 ${source.width} ${source.height}`,
-  );
-  assert.equal(
-    await page.locator('#output svg [role="button"]').count(),
-    source.components.length,
-  );
-  await page.locator('#output svg [role="button"]').first().focus();
-  await page.keyboard.press("Enter");
-  assert.equal(
-    await page.locator("#component").inputValue(),
-    source.components[0].id,
-  );
-  await screenshot("desktop-light.png");
-
-  await page.locator("#mode").selectOption("corrected");
-  await page.locator("#new-net").click();
-  assert.equal((await downloadJSON()).nets.length, source.nets.length + 1);
-  await page.locator("#undo").click();
-  const malicious = "<img src=x onerror=alert(1)> R-edited";
-  await page.locator("#label").fill(malicious);
-  await page.locator("#label-form button").click();
-  assert.equal(await page.locator("#label").inputValue(), malicious);
-  assert.equal(
-    await page.locator("img[onerror]").count(),
-    0,
-    "Labels must remain text, not injected HTML",
-  );
-  const membership = page.locator("#memberships input[type=checkbox]").first();
-  const initialMember = await membership.isChecked();
-  await membership.setChecked(!initialMember);
-  const corrected = await downloadJSON();
-  assert.equal(corrected.view, "corrected");
-  assert.equal(corrected.components[0].label, malicious);
-  assert.equal(
-    corrected.nets[0].members.includes(source.components[0].id),
-    !initialMember,
-  );
-  assert.equal(corrected.hasCorrections, true);
-  assert.equal(corrected.correctionCount, 2);
-  await page.locator("#undo").click();
-  assert.equal(await membership.isChecked(), initialMember);
-  assert.equal(await page.locator("#label").inputValue(), malicious);
-  await page.locator("#reset").click();
-  assert.equal(
-    await page.locator("#label").inputValue(),
-    source.components[0].label,
-  );
-  const restored = await downloadJSON();
-  assert.equal(restored.hasCorrections, false);
-  assert.equal(restored.correctionCount, 0);
-  await sameMembers(source.nets, restored.nets);
-  await page.locator("#undo").click();
-  assert.equal(
-    await page.locator("#label").inputValue(),
-    malicious,
-    "Reset must be undoable",
-  );
-  await page.locator("#reset").click();
-
-  await page.locator("#mode").selectOption("original");
-  await sameMembers(source.nets, (await downloadJSON()).nets);
-  const failure = examples.find(
-    (e) =>
-      JSON.stringify(e.nets.map((n) => n.members)) !==
-      JSON.stringify(e.referenceNets?.map((n) => n.members)),
-  );
-  assert.ok(
-    failure,
-    "Gallery must contain genuine prediction/reference disagreement",
-  );
-  await page
-    .locator("#gallery .example")
-    .nth(examples.findIndex((e) => e.id === failure.id))
-    .click();
-  await page.getByRole("button", { name: "Connectivity", exact: true }).click();
-  await page.locator("#mode").selectOption("reference");
-  await sameMembers(failure.referenceNets, (await downloadJSON()).nets);
-  await screenshot("reference-connectivity.png");
-  await page.locator("#mode").selectOption("original");
-  await sameMembers(failure.nets, (await downloadJSON()).nets);
-  await screenshot("prediction-failure.png");
-  const raw = await page.locator("#raw-link").getAttribute("href");
-  assert.equal((await context.request.get(`${baseURL}${raw}`)).status(), 200);
-  for (const name of ["Sauvola mask", "Post-close mask"]) {
-    await page.getByRole("button", { name, exact: true }).click();
-    await page.locator("#output img").evaluate((img) => img.decode());
-    assert.equal(
-      await page.locator("#output svg").count(),
-      0,
-      "ROI masks must not receive full-image overlays",
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+  const page = await context.newPage();
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("dialog", (d) => d.accept());
+  const stepIs = (label) =>
+    page.waitForFunction(
+      (l) => document.querySelector("#busy").hidden && document.querySelector(".step.current .label")?.textContent === l,
+      label,
+      { timeout: 180000 },
     );
-  }
-  await page
-    .getByRole("button", { name: "Wires & endpoints", exact: true })
-    .click();
-  assert.ok(
-    (await page.locator("#output svg line").count()) >= failure.wires.length,
-  );
-  if (failure.preprocessed) {
-    await page
-      .getByRole("button", { name: "Component occlusion", exact: true })
-      .click();
-    assert.equal(
-      await page.locator("#output svg image").getAttribute("href"),
-      failure.preprocessed,
-    );
-  }
-  const textDownload = page.waitForEvent("download");
-  await page.locator("#download").click();
-  assert.match(
-    await readFile(await (await textDownload).path(), "utf8"),
-    /Not SPICE/,
-  );
-  await page.locator("#copy").click();
-  await page.waitForFunction(() =>
-    /copied|Clipboard unavailable/i.test(
-      document.querySelector("#status").textContent,
-    ),
-  );
-  assert.match(
-    await page.locator("#status").textContent(),
-    /copied|Clipboard unavailable/i,
-  );
+  const scores = async () => (await page.locator(".strip tr.f1 td").allTextContents()).map((t) => parseFloat(t));
 
-  await page.locator("#theme").click();
-  assert.equal(
-    await page.locator("html").evaluate((n) => n.classList.contains("dark")),
-    true,
-  );
-  await screenshot("desktop-dark.png");
+  await page.goto(base + "explore.html");
+  await page.locator(".example").first().waitFor();
+  await page.screenshot({ path: out + "source.png" });
+
+  // Annotated example: precomputed output must match the paper's per-image counts.
+  await page.click('[data-ex="c29-d2-p4"][data-start="annotations"]');
+  await stepIs("Components");
+  assert.deepEqual(await scores(), [0.813, 0.813]);
+  assert.match(await page.locator(".tally .fine").textContent(), /TP 13, FP 2, FN 4/);
+  await page.screenshot({ path: out + "components.png" });
+
+  // Draw a box, then undo it.
+  await page.click('[data-tool="draw"]');
+  const box = await page.locator("svg.circuit").boundingBox();
+  await page.mouse.move(box.x + box.width * 0.45, box.y + box.height * 0.05);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.1, { steps: 4 });
+  await page.mouse.up();
+  assert.equal(await page.locator(".step.current .count").textContent(), "1 edit");
+  await page.click("#undo");
+  assert.equal(await page.locator(".step.current .count").count(), 0);
+
+  // Relabel a component: wires become stale and are re-extracted in Pyodide.
+  await page.click('[data-tool="select"]');
+  await page.locator(".comp-g").first().click({ force: true });
+  await page.selectOption("#relabel", "19");
+  assert.equal(await page.locator('.step.stale[data-step="wires"]').count(), 1);
+  await page.click("#next");
+  await stepIs("Wires");
+  await page.screenshot({ path: out + "wires.png" });
+  for (const layer of ["occluded", "mask", "image"]) await page.click(`[data-layer="${layer}"]`);
+  await page.locator(".wire-hit").nth(3).click({ force: true });
+  await page.click("#delete");
+  await page.click("#next");
+  await stepIs("Connections");
+  const [auto, now] = await scores();
+  assert.equal(auto, 0.813);
+  assert.ok(Number.isFinite(now));
+  const ids = await page.locator(".nets .nid").allTextContents();
+  assert.deepEqual(ids, ids.map((_, i) => `n${i + 1}`), "net ids are n1..nK in list order");
+  await page.locator("[data-focus]").first().click();
+  await page.screenshot({ path: out + "connections.png" });
+
+  // Export: automatic and corrected output side by side, with the correction log.
+  // With open issues, the first press asks for confirmation.
+  await page.click("#next");
+  if (await page.locator("#next.armed").count()) {
+    assert.match(await page.locator("#next").textContent(), /Continue with \d+ open issue/);
+    await page.click("#next");
+  }
+  await stepIs("Export");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.click("#dl-json")]);
+  const data = JSON.parse(await readFile(await download.path(), "utf8"));
+  assert.equal(data.format, "circuit-digitization/assisted-v1");
+  assert.equal(data.corrections.components.changed, 1);
+  assert.equal(data.corrections.wires.removed, 1);
+  assert.equal(data.reference_score.automatic.tp, 13);
+  assert.ok(data.automatic.nets.length > 0 && data.nets.length > 0);
+  await page.screenshot({ path: out + "export.png" });
+
+  // Dark theme and phone width without horizontal scrolling.
+  await page.click("#theme");
+  await page.click('[data-step="nets"]');
+  await page.screenshot({ path: out + "dark.png" });
   await page.setViewportSize({ width: 390, height: 844 });
-  await screenshot("mobile-dark.png");
-  assert.ok(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth + 1,
-    ),
-    "Mobile layout must not overflow horizontally",
-  );
-  await page.locator("#theme").click();
-  await screenshot("mobile-light.png");
-  const file = await context.request.get(`${baseURL}${source.image}`);
-  await page
-    .locator("#upload")
-    .setInputFiles({
-      name: "local-test.jpg",
-      mimeType: "image/jpeg",
-      buffer: await file.body(),
-    });
-  assert.match(
-    await page.locator("#source-note").textContent(),
-    /Preview only.*no detection/i,
-  );
-  assert.equal(await page.locator("#json").isDisabled(), true);
-  assert.equal(await page.locator("#output svg").count(), 0);
-  assert.match(
-    await page.locator("#netlist").textContent(),
-    /No inference output/i,
-  );
-  await screenshot("mobile-local-preview.png");
-  await page.locator("#gallery .example").first().click();
-  assert.equal(await page.locator("#json").isEnabled(), true);
-  assert.equal(await page.locator("#mode").inputValue(), "original");
+  for (const step of ["components", "wires", "nets", "export"]) {
+    await page.click(`[data-step="${step}"]`);
+    await stepIs({ components: "Components", wires: "Wires", nets: "Connections", export: "Export" }[step]);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${step}: horizontal overflow`);
+  }
+  await page.screenshot({ path: out + "mobile.png", fullPage: true });
+
+  // Detector path, when the model has been exported into public/models.
+  const model = await page.request.head(base + "models/component-detector.onnx");
+  if (model.ok()) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.click('[data-step="source"]');
+    await page.click('[data-ex="c84-d2-p1"][data-start="detector"]');
+    await stepIs("Components");
+    assert.ok((await page.locator(".comp-g").count()) > 10);
+    assert.ok((await page.locator(".classes button").count()) > 1);
+    await page.screenshot({ path: out + "detector.png" });
+    console.log("Detector path passed.");
+
+    // Upload: a smaller image is resized to the paper's 1024 px frame, then runs end to end.
+    await page.click('[data-step="source"]');
+    await page.setInputFiles("#upload", new URL("../public/examples/c29-d2-p4.jpg", import.meta.url).pathname);
+    await stepIs("Components");
+    assert.ok((await page.locator(".comp-g").count()) > 5);
+    assert.equal(await page.locator(".strip tr.f1").count(), 0, "uploads have no reference score");
+    await page.screenshot({ path: out + "upload-components.png" });
+    await page.click("#next");
+    await stepIs("Wires");
+    await page.click("#next");
+    await stepIs("Connections");
+    await page.screenshot({ path: out + "upload-nets.png" });
+    await page.click("#next");
+    if (await page.locator("#next.armed").count()) await page.click("#next");
+    await stepIs("Export");
+    const [up] = await Promise.all([page.waitForEvent("download"), page.click("#dl-json")]);
+    const upData = JSON.parse(await readFile(await up.path(), "utf8"));
+    assert.equal(Math.max(upData.source.width, upData.source.height), 1024);
+    assert.ok(Math.abs(upData.source.scale - 1024 / 704) < 1e-9);
+    console.log("Upload path passed.");
+  } else console.log("Detector model not present; detector path skipped.");
   assert.deepEqual(errors, []);
-  console.log(
-    `Browser QA passed: real examples, SVG keyboard selection, safe label editing, membership, undo/reset, reference separation, JSON/text exports, preprocessing, clipboard, themes, mobile, and local preview. Screenshots: ${artifacts.pathname}`,
-  );
+  console.log("Assisted workflow passed: example, corrections, re-extraction, join, export, themes, phone width.");
 } finally {
   await browser.close();
 }
