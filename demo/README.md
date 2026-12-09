@@ -1,6 +1,6 @@
 # Circuit Digitization workspace
 
-Interactive companion to [the IEEE Access paper](https://doi.org/10.1109/ACCESS.2026.3758721).
+Nerfies-template project page and interactive companion to [the IEEE Access paper](https://doi.org/10.1109/ACCESS.2026.3758721).
 Code archive: [Zenodo](https://doi.org/10.5281/zenodo.21274158).
 
 ## Run locally
@@ -12,7 +12,10 @@ npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-Open the URL printed by Vite. Use an example, switch pipeline stages and
+Open the URL printed by Vite for the paper page: title/authors/resources,
+teaser, summary, method, interactive examples, results and BibTeX.
+The detailed correction viewer is at `/explore.html`, linked from that page.
+Use an example, switch pipeline stages and
 overlays, select a component, and edit labels or net membership in the inspector.
 Undo and reset restore edits. Exported connectivity is structural, with no
 inferred electrical values or simulation guarantee. Corrections are browser

@@ -42,7 +42,7 @@ async function sameMembers(expected, actual) {
   );
 }
 try {
-  await page.goto(baseURL);
+  await page.goto(`${baseURL}/explore.html`);
   await page
     .locator("#component option")
     .first()

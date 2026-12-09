@@ -11,7 +11,7 @@ const browser = await chromium.launch({ headless: true, executablePath });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
-await page.goto(process.env.DEMO_URL || "http://127.0.0.1:5175");
+await page.goto((process.env.DEMO_URL || "http://127.0.0.1:5175") + "/explore.html");
 await page.locator("#component option").first().waitFor({ state: "attached" });
 await mkdir("test-results", { recursive: true });
 await page.screenshot({ path: "test-results/desktop.png", fullPage: true });

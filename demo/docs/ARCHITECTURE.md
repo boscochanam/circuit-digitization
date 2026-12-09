@@ -2,6 +2,23 @@
 
 ## Static workspace
 
+The entry page now adapts the actual Nerfies template (upstream commit
+657409a62d59a93163872c0e4921cf651b987810), with its original Bulma and
+template CSS served locally. Its analytics and remote scripts/fonts are omitted.
+`src/paper.js` renders genuine teaser overlays and stage comparisons.
+The detailed correction viewer is retained at `explore.html`. Vite builds both
+HTML entries. Template/adapted paper-page licensing is CC BY-SA 4.0, with
+attribution in the footer and `public/template/NOTICE.md`; other licenses remain
+separate. No Nerfies research imagery or publication text is used.
+
+Design references: Stanford's archived CS224N summary instructions
+(https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1214/project/project-summary-instructions-2021.pdf)
+recommend a readable image and concise research pitch. MIT digital accessibility
+guidance (https://accessibility.mit.edu/digital-accessibility/) recommends logical
+headings and meaningful alternative text. These inform presentation/accessibility;
+they are not university-wide publication-demo requirements. The user explicitly
+selected Nerfies as the page template.
+
 Vite builds a browser application into `dist`. Vanilla JavaScript and SVG keep
 the bundle small and the original Next.js research tuner independent. The demo
 lives entirely under `demo/`; it does not alter the Python implementation.

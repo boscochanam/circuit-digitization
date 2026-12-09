@@ -39,6 +39,9 @@ $("#app").innerHTML =
 function say(text) {
   $("#status").textContent = text;
 }
+const projectLink = el("a", "Project page");
+projectLink.href = "/";
+document.querySelector("nav").prepend(projectLink);
 function button(text, fn, cls) {
   const n = el("button", text, cls);
   n.type = "button";

@@ -1,18 +1,379 @@
 <!doctype html>
+<!-- Adapted from nerfies/nerfies.github.io, CC BY-SA 4.0. See template/NOTICE.md. -->
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Inspect circuit schematics, supplied wire predictions, reference connectivity, and local human corrections."
+      content="Circuit Digitization: deterministic wire extraction and endpoint-graph joining. IEEE Access research project and interactive examples."
     />
-    <title>Circuit Atlas | Research Workspace</title>
+    <title>From Hand-Drawn Schematics to Structural Circuit Netlists</title>
+    <link rel="stylesheet" href="/template/bulma.min.css" />
+    <link rel="stylesheet" href="/template/nerfies.css" />
+    <script type="module" src="/src/paper.js"></script>
   </head>
   <body>
-    <a class="skip" href="#workspace">Skip to workspace</a>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <a class="skip-link" href="#abstract">Skip to research summary</a>
+    <nav class="navbar" aria-label="Sections">
+      <div class="container paper-nav">
+        <a href="#method">Method</a><a href="#examples">Examples</a
+        ><a href="#results">Results</a><a href="#citation">Citation</a>
+      </div>
+    </nav>
+    <main>
+      <section class="hero publication-header">
+        <div class="hero-body">
+          <div class="container is-max-desktop">
+            <div class="columns is-centered">
+              <div class="column has-text-centered">
+                <p class="venue">IEEE Access · 2026</p>
+                <h1 class="title is-1 publication-title">
+                  From Hand-Drawn Schematics<br class="desktop-break" />
+                  to Structural Circuit Netlists
+                </h1>
+                <p class="subtitle publication-subtitle">
+                  A Deterministic Pipeline with Endpoint-Graph Wire Joining<br
+                    class="desktop-break"
+                  />
+                  and a Human-Verified Connectivity Benchmark
+                </p>
+                <div class="is-size-5 publication-authors">
+                  <span class="author-block"
+                    ><a href="https://orcid.org/0009-0009-2527-0967"
+                      >Bosco Chanam</a
+                    ><sup>1</sup>,</span
+                  >
+                  <span class="author-block"
+                    ><a href="https://orcid.org/0009-0007-7295-0573"
+                      >Chris Dcosta</a
+                    ><sup>1</sup>,</span
+                  >
+                  <span class="author-block"
+                    ><a href="https://orcid.org/0009-0005-8974-2012"
+                      >Pranavesh Kumar Talupuri</a
+                    ><sup>2</sup>,</span
+                  >
+                  <span class="author-block"
+                    ><a href="https://orcid.org/0000-0002-3534-9654"
+                      >Shwetambari Chiwhane</a
+                    ><sup>1</sup>,</span
+                  >
+                  <span class="author-block"
+                    ><a href="https://orcid.org/0009-0004-9105-7383"
+                      >Ashay Kumar Singh</a
+                    ><sup>1</sup>,</span
+                  >
+                  <span class="author-block"
+                    ><a href="https://orcid.org/0009-0000-9207-7694"
+                      >Arghadeep Das</a
+                    ><sup>1</sup></span
+                  >
+                </div>
+                <div class="publication-authors affiliations">
+                  <span class="author-block"
+                    ><sup>1</sup>Symbiosis Institute of Technology, Pune</span
+                  ><span class="author-block"
+                    ><sup>2</sup>University of Southern California</span
+                  >
+                </div>
+                <div class="publication-links">
+                  <span class="link-block"
+                    ><a
+                      class="button is-normal is-rounded is-dark"
+                      href="https://doi.org/10.1109/ACCESS.2026.3758721"
+                      >Paper</a
+                    ></span
+                  >
+                  <span class="link-block"
+                    ><a
+                      class="button is-normal is-rounded is-dark"
+                      href="https://github.com/boscochanam/circuit-digitization"
+                      >Code</a
+                    ></span
+                  >
+                  <span class="link-block"
+                    ><a
+                      class="button is-normal is-rounded is-dark"
+                      href="https://doi.org/10.5281/zenodo.21274158"
+                      >Archive</a
+                    ></span
+                  >
+                  <span class="link-block"
+                    ><a
+                      class="button is-normal is-rounded is-dark"
+                      href="https://doi.org/10.5281/zenodo.6385814"
+                      >Dataset</a
+                    ></span
+                  >
+                  <span class="link-block"
+                    ><a
+                      class="button is-normal is-rounded is-dark"
+                      href="/explore.html"
+                      >Interactive demo</a
+                    ></span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="hero teaser">
+        <div class="container is-max-desktop">
+          <div class="hero-body">
+            <figure>
+              <div class="teaser-grid">
+                <div>
+                  <p class="figure-label">Hand-drawn input</p>
+                  <img
+                    src="/examples/c84-d2-p1.jpg"
+                    alt="Dense transistor circuit drawn in blue ink on paper"
+                    width="704"
+                    height="704"
+                  />
+                </div>
+                <div>
+                  <p class="figure-label">Extracted wires</p>
+                  <div id="teaser-wires"></div>
+                </div>
+                <div>
+                  <p class="figure-label">Structural connectivity</p>
+                  <div id="teaser-nets"></div>
+                </div>
+              </div>
+              <figcaption class="subtitle has-text-centered">
+                Recovering circuit structure from drawn wires, one connection at
+                a time.
+              </figcaption>
+              <p class="figure-note">
+                Real CPU pipeline output with annotated component boxes.
+                Connectivity links show memberships, not physical routing. This
+                difficult example contains prediction errors.
+              </p>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="abstract">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3 has-text-centered">Abstract</h2>
+              <div class="content has-text-justified">
+                <p>
+                  Recovering a netlist from a hand-drawn schematic requires
+                  deciding which wire strokes connect which component terminals.
+                  We study this structural connectivity task with a
+                  deterministic pipeline: components are masked before wire
+                  extraction, a typed endpoint graph links wire endpoints and
+                  component pins, and degree-budget completion reconnects
+                  floating pins through bounded assignment.
+                </p>
+                <p>
+                  We evaluate on 31 images with human-verified nets and 164
+                  held-out photographs from CGHD. With annotated component
+                  boxes, component-pair micro-F1 is 0.884 and 0.711,
+                  respectively. Using the trained component detector gives 0.602
+                  on the 31-image set. Recognizing values and device models is
+                  outside the scope of this work.
+                </p>
+                <p class="figure-note">
+                  Condensed summary of the repository's revised manuscript. See
+                  the linked paper for the publication.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section section-tinted" id="method">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 has-text-centered">
+            From strokes to structure
+          </h2>
+          <div class="columns method-columns">
+            <div class="column">
+              <h3 class="title is-5">1. Extract wires</h3>
+              <p>
+                Local-median component occlusion removes symbol strokes. Sauvola
+                binarization, connected components and PCA produce segments with
+                explicit endpoints.
+              </p>
+            </div>
+            <div class="column">
+              <h3 class="title is-5">2. Join endpoints</h3>
+              <p>
+                A typed geometric graph connects endpoints, pins and wire bodies
+                with scale-relative tolerances. Connections can be inspected
+                against the image.
+              </p>
+            </div>
+            <div class="column">
+              <h3 class="title is-5">3. Complete the nets</h3>
+              <p>
+                A bounded degree-budget step reconnects floating pins. The
+                resulting net membership can be reviewed and exported as
+                structural data.
+              </p>
+            </div>
+          </div>
+          <p class="figure-note has-text-centered">
+            The full pipeline includes component detection. These examples
+            supply annotated components and demonstrate the downstream wire and
+            join stages.
+          </p>
+        </div>
+      </section>
+      <section class="section" id="examples">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 has-text-centered">Explore the pipeline</h2>
+          <p class="section-intro">
+            Choose a real benchmark circuit and inspect its intermediate
+            outputs. Predictions and human-verified references remain separate.
+          </p>
+          <div class="example-controls">
+            <label for="paper-example">Circuit</label
+            ><select id="paper-example">
+              <option>Loading examples…</option></select
+            ><label for="paper-stage">Show</label
+            ><select id="paper-stage">
+              <option value="wires">Predicted wires</option>
+              <option value="occlusion">Component occlusion</option>
+              <option value="threshold">Sauvola mask</option>
+              <option value="closed">Post-close mask</option>
+              <option value="nets">Predicted connectivity</option>
+              <option value="reference">Reference connectivity</option>
+            </select>
+          </div>
+          <figure>
+            <div class="columns example-pair">
+              <div class="column">
+                <p class="figure-label">Input benchmark copy</p>
+                <img
+                  id="paper-input"
+                  alt="Selected benchmark circuit"
+                  width="704"
+                  height="704"
+                />
+              </div>
+              <div class="column">
+                <p id="paper-output-label" class="figure-label">
+                  Predicted wires
+                </p>
+                <div id="paper-output"></div>
+              </div>
+            </div>
+            <figcaption
+              id="paper-caption"
+              class="figure-note"
+              aria-live="polite"
+            ></figcaption>
+          </figure>
+          <p class="has-text-centered explore-link">
+            <a class="button is-dark is-rounded" href="/explore.html"
+              >Inspect, correct & export</a
+            >
+          </p>
+          <p class="figure-note has-text-centered">
+            Editing tools are additions to the method. Uploads in the detailed
+            viewer are local previews; live inference is not connected.
+          </p>
+        </div>
+      </section>
+      <section class="section section-tinted" id="results">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 has-text-centered">Results & limitations</h2>
+          <div class="table-container">
+            <table class="table is-fullwidth">
+              <caption>
+                Component-pair connectivity micro-F1 from the revised manuscript
+              </caption>
+              <thead>
+                <tr>
+                  <th>Evaluation</th>
+                  <th>Component input</th>
+                  <th>Images</th>
+                  <th>Micro-F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Human-verified benchmark</td>
+                  <td>Annotated boxes</td>
+                  <td>31</td>
+                  <td>0.884</td>
+                </tr>
+                <tr>
+                  <td>Held-out photographs</td>
+                  <td>Annotated boxes</td>
+                  <td>164</td>
+                  <td>0.711</td>
+                </tr>
+                <tr>
+                  <td>Detector end-to-end</td>
+                  <td>Predicted boxes</td>
+                  <td>31</td>
+                  <td>0.602</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="content">
+            <p>
+              These evaluations use different input conditions. They do not give
+              an accuracy guarantee for an uploaded image. All images come from
+              one corpus; missed components, wire gaps and plain crossings can
+              produce incorrect connectivity. Component-pair scores do not
+              certify pin identity, an exact net partition or simulation
+              equivalence.
+            </p>
+            <p>
+              The demo includes a matching example and difficult examples that
+              disagree with the reference. Predictions are never silently
+              replaced by a corrected answer.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="citation">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3">BibTeX</h2>
+          <pre><code>@article{chanam2026circuit,
+  title={From Hand-Drawn Schematics to Structural Circuit Netlists: A Deterministic Pipeline with Endpoint-Graph Wire Joining and a Human-Verified Connectivity Benchmark},
+  author={Chanam, Bosco and Dcosta, Chris and Talupuri, Pranavesh Kumar and Chiwhane, Shwetambari and Singh, Ashay Kumar and Das, Arghadeep},
+  journal={IEEE Access},
+  year={2026},
+  doi={10.1109/ACCESS.2026.3758721}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container is-max-desktop">
+        <div class="content">
+          <p>
+            Website adapted from the
+            <a href="https://nerfies.github.io/">Nerfies project page</a> by
+            Keunhong Park and coauthors. Adapted page design and template
+            styles:
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+              >CC BY-SA 4.0</a
+            >. <a href="/template/NOTICE.md">Template attribution</a>.
+          </p>
+          <p>
+            CGHD images and component annotations: Felix Thoma, Johannes Bayer
+            and Yakun Li, DFKI,
+            <a href="https://doi.org/10.5281/zenodo.6385814"
+              >CC BY 4.0 source dataset</a
+            >.
+            <a href="/examples/ATTRIBUTION.md"
+              >Example provenance, modifications and license details</a
+            >. Pipeline code and original net annotations retain their separate
+            licenses.
+          </p>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

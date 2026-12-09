@@ -1,0 +1,240 @@
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+  color: #363636;
+}
+.paper-nav {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  min-height: 48px;
+  font-size: 14px;
+}
+.navbar > .paper-nav {
+  display: flex;
+  justify-content: center;
+}
+.paper-nav a {
+  color: #555;
+}
+.publication-header .hero-body {
+  padding: 3rem 1.5rem 2rem;
+}
+.venue {
+  letter-spacing: 0.12em;
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 20px;
+}
+.publication-title {
+  font-family: "Segoe UI", sans-serif;
+  letter-spacing: -0.035em;
+  line-height: 1.15 !important;
+  font-weight: 650 !important;
+}
+.publication-subtitle {
+  font-size: 23px;
+  line-height: 1.45;
+  margin-top: 1.25rem !important;
+  margin-bottom: 1.5rem !important;
+  color: #555;
+}
+.publication-authors {
+  line-height: 1.8;
+  font-family: inherit;
+}
+.affiliations {
+  font-size: 16px;
+  margin-top: 8px;
+}
+.affiliations span + span {
+  margin-left: 18px;
+}
+.publication-links {
+  margin-top: 22px;
+}
+.link-block {
+  display: inline-block;
+  margin: 0 3px;
+}
+.link-block .button {
+  padding-left: 1.3em;
+  padding-right: 1.3em;
+}
+.teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.teaser-grid img,
+.teaser-grid svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.figure-label {
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #555;
+}
+.teaser figcaption {
+  margin: 22px auto 10px;
+  font-size: 22px;
+  max-width: 800px;
+}
+.figure-note {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.teaser .figure-note {
+  text-align: center;
+  max-width: 750px;
+  margin: auto;
+}
+.section-tinted {
+  background: #f7f7f7;
+}
+.content {
+  line-height: 1.8;
+}
+.method-columns {
+  margin-top: 25px;
+  line-height: 1.75;
+}
+.section-intro {
+  max-width: 740px;
+  text-align: center;
+  margin: 0 auto 28px;
+  line-height: 1.75;
+}
+.example-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+.example-controls select {
+  padding: 8px 12px;
+  max-width: 100%;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font: inherit;
+}
+.example-pair {
+  margin: 0;
+}
+.example-pair .column {
+  min-width: 0;
+}
+.example-pair img,
+.example-pair svg {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+  background: white;
+}
+.explore-link {
+  margin: 25px 0 14px;
+}
+.table caption {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 14px;
+  text-align: left;
+}
+.table th,
+.table td {
+  padding: 0.85em;
+}
+.footer {
+  padding-bottom: 3rem;
+  font-size: 13px;
+}
+.skip-link {
+  position: absolute;
+  top: -100px;
+}
+.skip-link:focus {
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  background: #fff;
+  padding: 10px;
+}
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid #16818c;
+  outline-offset: 4px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+@media (max-width: 768px) {
+  .content.has-text-justified { text-align: left !important; }
+  .table { font-size: 12px; }
+  .table th, .table td { padding: .65em .4em; }
+  .publication-header .hero-body {
+    padding-top: 2rem;
+  }
+  .publication-title {
+    font-size: 2.1rem !important;
+  }
+  .publication-subtitle {
+    font-size: 18px;
+  }
+  .desktop-break {
+    display: none;
+  }
+  .publication-authors {
+    font-size: 17px !important;
+  }
+  .affiliations span {
+    display: block;
+  }
+  .affiliations span + span {
+    margin-left: 0;
+  }
+  .teaser-grid {
+    gap: 8px;
+  }
+  .figure-label {
+    font-size: 11px;
+  }
+  .teaser figcaption {
+    font-size: 18px;
+  }
+  .example-pair img,
+  .example-pair svg {
+    height: 300px;
+  }
+  .section {
+    padding: 2.5rem 1.25rem;
+  }
+  .paper-nav {
+    gap: 20px;
+  }
+  .example-controls {
+    justify-content: flex-start;
+  }
+  .method-columns .column {
+    margin-bottom: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
