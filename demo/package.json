@@ -8,10 +8,18 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.js",
-    "test:browser": "node tests/paper-browser.mjs && node tests/browser.mjs"
+    "test:browser": "node tests/paper-browser.mjs && node tests/browser.mjs",
+    "predev": "node scripts/bundle-python.mjs && node scripts/vendor-runtime.mjs",
+    "prebuild": "node scripts/bundle-python.mjs && node scripts/vendor-runtime.mjs",
+    "pretest": "node scripts/bundle-python.mjs",
+    "test:pyodide": "node tests/pyodide-equivalence.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "fflate": "0.8.2",
+    "onnxruntime-web": "1.20.1",
+    "pyodide": "0.27.7",
     "vite": "^6.4.1",
-    "@playwright/test": "^1.57.0"
+    "wait-on": "8.0.3"
   }
 }
