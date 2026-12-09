@@ -98,6 +98,12 @@ const handlers = {
     const [meta, png] = assist.load_image(bytes, resize).toJs();
     return { meta: json(meta), png: png.slice() };
   },
+  async detectorSource({ base, bytes, geometry }, id) {
+    await python(id, base);
+    progress(id, "Reading the original photograph");
+    assist.load_detector_source(bytes, JSON.stringify(geometry));
+    return true;
+  },
   async detect({ base, modelUrl }, id) {
     await python(id, base);
     const { ort, session } = await detector(id, base, modelUrl);

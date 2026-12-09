@@ -12,7 +12,8 @@
     "predev": "node scripts/bundle-python.mjs && node scripts/vendor-runtime.mjs",
     "prebuild": "node scripts/bundle-python.mjs && node scripts/vendor-runtime.mjs",
     "pretest": "node scripts/bundle-python.mjs",
-    "test:pyodide": "node tests/pyodide-equivalence.mjs"
+    "test:pyodide": "node tests/pyodide-equivalence.mjs",
+    "test:e2e": "node tests/detector-e2e.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",

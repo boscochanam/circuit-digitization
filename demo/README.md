@@ -51,6 +51,7 @@ detection. The model is never committed.
 npm test                 # workflow, metrics and example data (node --test)
 npm run test:pyodide     # Pyodide output equals the native pipeline output
 python scripts/check_detector.py   # ONNX + browser decode equals YOLO(.pt).predict
+npm run test:e2e         # example detector start equals the paper's end-to-end run
 npm run test:browser     # Playwright: full guided flow, desktop and mobile
 python scripts/validate_examples.py   # from the repository root: example hashes
 ```
@@ -75,9 +76,10 @@ port of `npm run preview`).
   opaque images are unchanged. Images above 40 megapixels are refused.
 - scikit-image is replaced by an import stub. It is only used by the skeleton
   extraction mode, and the deployed configuration uses component mode.
-- The "Detector" start on the examples runs on the bundled 704 px copies, not
-  the original photographs behind the paper's 0.602, so its scores are not
-  comparable with that figure.
+- The "Detector" start on the examples runs the detector on the original CGHD
+  photograph and maps the boxes into the 704 px benchmark frame with the paper's
+  stored geometry (`e2e_detected.py`, arm "orig"). `npm run test:e2e` checks that
+  detections, wires and pair counts equal the paper's run for every example.
 - Output is structural connectivity. No component values are recovered, and no
   simulation is claimed.
 

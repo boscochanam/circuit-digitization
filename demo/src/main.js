@@ -28,6 +28,7 @@ const STEP_INFO = {
 let classes = null;
 let examples = [];
 let provenance = null;
+let detectorSources = {};
 let session = null;
 let step = "source";
 let tool = "select";
@@ -301,6 +302,13 @@ async function openExample(ex, start) {
       await run("Preparing", async (p) => {
         const bytes = new Uint8Array(await (await fetch(asset(ex.image))).arrayBuffer());
         await loadIntoPython(bytes, source.key, p, false);
+        // As the paper's end-to-end arm: detect on the original photograph, then map the
+        // boxes into this benchmark frame. The bundled copy is a squashed 704 px export.
+        const src = detectorSources[ex.id];
+        if (src) {
+          const orig = new Uint8Array(await (await fetch(asset(src.image))).arrayBuffer());
+          await call("detectorSource", { bytes: orig, geometry: src.geometry }, p);
+        }
         const dets = await call("detect", { modelUrl: MODEL_URL }, p);
         const comps = dets.map((d, i) => ({ id: `d${i}`, cls: d.cls, poly: d.poly, score: d.score, origin: "detector" }));
         session = W.createSession({ source, components: comps, nonPart: nonPartCls(), renumber: true });
@@ -592,7 +600,7 @@ function renderCanvas() {
       session.source.start === "annotations"
         ? "Boxes are the benchmark's annotated components, the input behind the paper's 0.884."
         : session.source.kind === "example"
-          ? "Detector output at confidence 0.5 on this 704 px benchmark copy. The paper's end-to-end 0.602 ran the detector on the original photographs."
+          ? "Detector output at confidence 0.5 on the original CGHD photograph, mapped into this benchmark frame, as in the paper's end-to-end evaluation."
           : "Detector output at confidence 0.5, as in the paper's end-to-end evaluation. The browser decodes JPEGs slightly differently from the paper's native run, so a few boxes or scores can differ.";
   } else if (step === "wires") {
     for (const c of comps) node("polygon", { points: c.poly.join(" "), class: "comp faint" }, draw);
@@ -1224,7 +1232,8 @@ async function start() {
       fetch(asset("py/classes.json")).then((r) => r.json()),
       fetch(asset("examples/index.json")).then((r) => r.json()),
       fetch(asset("examples/provenance.json")).then((r) => r.json()),
-    ]);
+      fetch(asset("examples/detector_sources.json")).then((r) => (r.ok ? r.json() : {})),
+    ]).then(([a, b, c, d]) => ((detectorSources = d), [a, b, c]));
     render();
     const want = new URLSearchParams(location.search).get("example");
     const ex = examples.find((x) => x.id === want);

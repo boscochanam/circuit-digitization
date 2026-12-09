@@ -148,10 +148,41 @@ def load_image(file_buf, resize=True):
             raise ValueError("The image is too narrow to process. Crop it closer to the drawing.")
         gray = cv2.resize(gray, (w, h), interpolation=cv2.INTER_AREA)
         view = cv2.resize(bgr, (w, h), interpolation=cv2.INTER_AREA)
-    _state.update(bgr=bgr, gray=gray, frame_scale=(w / W, h / H))
+    _state.update(bgr=bgr, gray=gray, frame_scale=(w / W, h / H), geometry=None)
     meta = {"width": w, "height": h, "original_width": W, "original_height": H,
             "resized": (w, h) != (W, H)}
     return json.dumps(meta), _png(view)
+
+
+def load_detector_source(file_buf, geometry_json):
+    """Detect on a different image than the working frame: the original photograph behind a
+    benchmark example, as the paper's end-to-end arm does (e2e_detected.py, "orig"). Boxes
+    are mapped into the benchmark frame with that image's stored geometry (map_point)."""
+    raw = np.frombuffer(bytes(file_buf), dtype=np.uint8)
+    bgr = cv2.imdecode(raw, cv2.IMREAD_COLOR)
+    if bgr is None:
+        raise ValueError("The original photograph could not be decoded.")
+    g = json.loads(geometry_json)
+    if (bgr.shape[1], bgr.shape[0]) != (g["W"], g["H"]):
+        raise ValueError("The original photograph does not match its stored geometry.")
+    _state.update(bgr=bgr, geometry=g)
+
+
+_SWAP = ("transpose", "rot90cw", "rot90ccw", "antitranspose")
+
+
+def _map_point(g, x, y):
+    """e2e_detected.map_point: dihedral transform, stretch to the benchmark frame, affine."""
+    W, H, t = g["W"], g["H"], g["transform"]
+    x1, y1 = {
+        "id": (x, y), "fliplr": (W - x, y), "flipud": (x, H - y), "rot180": (W - x, H - y),
+        "transpose": (y, x), "rot90cw": (H - y, x), "rot90ccw": (y, W - x),
+        "antitranspose": (H - y, W - x),
+    }[t]
+    W1, H1 = (H, W) if t in _SWAP else (W, H)
+    x2, y2 = x1 * g["bench_w"] / W1, y1 * g["bench_h"] / H1
+    M = g["Minv"]
+    return M[0][0] * x2 + M[0][1] * y2 + M[0][2], M[1][0] * x2 + M[1][1] * y2 + M[1][2]
 
 
 def detector_input():
@@ -189,7 +220,12 @@ def decode_detections(out_buf, n, conf=DET_CONF):
         vx, vy = (bw / 2 * c, bw / 2 * s), (-bh / 2 * s, bh / 2 * c)
         pts = [(cx + vx[0] + vy[0], cy + vx[1] + vy[1]), (cx + vx[0] - vy[0], cy + vx[1] - vy[1]),
                (cx - vx[0] - vy[0], cy - vx[1] - vy[1]), (cx - vx[0] + vy[0], cy - vx[1] + vy[1])]
-        pts = [(x * fx, y * fy) for x, y in pts]
+        g = _state.get("geometry")
+        if g:
+            # Integer vertices, as to_comps in the paper's end-to-end evaluation.
+            pts = [tuple(int(v) for v in _map_point(g, float(x), float(y))) for x, y in pts]
+        else:
+            pts = [(x * fx, y * fy) for x, y in pts]
         name = MODEL_NAMES[int(cls)]
         comps.append({"cls": MODEL_TO_GT[name], "model_class": name,
                       "score": round(float(score), 4),

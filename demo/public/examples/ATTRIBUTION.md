@@ -21,6 +21,12 @@ exports; C84 retains paper texture and blue ink. None is a ground-truth overlay.
 was made to erase GT strokes from an overlay or present a paper panel as an original.
 Exact source filenames and SHA256 digests are in `provenance.json`.
 
+`*.original.jpg` are the original CGHD1152 photographs behind each example, copied
+unmodified from the Zenodo dataset (source paths and SHA256 in `detector_sources.json`).
+The demo's "Detector" start runs the detector on them and maps the boxes into the 704 x 704
+frame with the paper's stored per-image geometry, as the paper's end-to-end evaluation did.
+Regenerate with `python demo/scripts/detector_sources.py --cghd PATH_TO_CGHD1152`.
+
 ### Redistribution Uncertainty
 
 The original Zenodo record above was checked on 2026-12-09 and explicitly lists the credited

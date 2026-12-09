@@ -68,6 +68,9 @@ jobs:
       - name: Browser detector equals Ultralytics
         run: python scripts/check_detector.py /tmp/detector.pt
 
+      - name: Browser end to end equals the paper's detector run
+        run: npm run test:e2e
+
       - name: Browser tests
         run: |
           npx playwright install --with-deps chromium

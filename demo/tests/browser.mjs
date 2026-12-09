@@ -99,9 +99,17 @@ try {
   if (model.ok()) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.click('[data-step="source"]');
+    // Detector on the original photo, mapped into the benchmark frame: the paper's
+    // end-to-end result for this example (both resistors found, F1 1.000).
+    await page.click('[data-ex="c5-d1-p1"][data-start="detector"]');
+    await stepIs("Components");
+    assert.equal(await page.locator(".comp-g").count(), 10);
+    assert.match(await page.locator(".classes").textContent(), /2 resistor/);
+    assert.deepEqual(await scores(), [1, 1]);
+    await page.click('[data-step="source"]');
     await page.click('[data-ex="c84-d2-p1"][data-start="detector"]');
     await stepIs("Components");
-    assert.ok((await page.locator(".comp-g").count()) > 10);
+    assert.equal(await page.locator(".comp-g").count(), 44);
     assert.ok((await page.locator(".classes button").count()) > 1);
     await page.screenshot({ path: out + "detector.png" });
     console.log("Detector path passed.");
