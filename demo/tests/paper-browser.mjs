@@ -1,17 +1,7 @@
-import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
-import { join } from "node:path";
-const base = process.env.DEMO_URL || "http://127.0.0.1:5173";
-const browser = await chromium.launch({
-  headless: true,
-  executablePath:
-    process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-    join(
-      process.env.LOCALAPPDATA,
-      "ms-playwright/chromium-1255/chrome-win64/chrome.exe",
-    ),
-});
+import { base, launch } from "./launch.mjs";
+const browser = await launch();
 try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1000 },
@@ -29,7 +19,7 @@ try {
     0,
   );
   const examples = await (
-    await page.request.get(base + "/examples/index.json")
+    await page.request.get(base + "examples/index.json")
   ).json();
   for (const e of examples) {
     await page.locator("#paper-example").selectOption(e.id);
@@ -73,10 +63,7 @@ try {
   await page
     .getByRole("link", { name: "Interactive demo", exact: true })
     .click();
-  await page
-    .locator("#component option")
-    .first()
-    .waitFor({ state: "attached" });
+  await page.locator(".example").first().waitFor();
   assert.deepEqual(errors, []);
   console.log(
     "Paper page passed: 18 example/stage combinations, author links, template assets, responsive layout, and viewer navigation.",

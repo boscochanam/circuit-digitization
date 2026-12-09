@@ -15,16 +15,16 @@
   ],
   "redistribution_status": "Original CGHD Zenodo record 6385814 lists CC BY 4.0 and credited creators. Historical Roboflow export terms and complete chain of custody remain unverified. Attribution is supplied, not certification of redistribution clearance.",
   "pipeline_source_sha256": {
-    "wire_detection/benchmark/join_eval_134.py": "860736d4d7b84b9cd4fe0da86e62a0be5f7e57296e498b7ffeb5f9f16f8a029b",
-    "wire_detection/benchmark/experiment_harness.py": "ae04fbd35325cb6604be6dc70aec16b78af8b7841289fb7ac22e00607df64a2b",
-    "wire_detection/benchmark/build_net_gt.py": "893da2440afc5d6b58ecce2f4938cc2568891a471242f20e1684415a1a67a49e",
-    "wire_detection/core/join_strategies.py": "2be46f2c75ad1e4389cd369752e6eaa91429fdb516a442d946a68a93daf758e0",
-    "wire_detection/core/join_graph.py": "4b8d9b1690c374f7eeb4e724947e953fc2277845e1ca5d1d8204b303d18de3ae",
-    "wire_detection/core/component_assignment.py": "1e713835e05c02b77209425b428aeaf05e2a11c03374a1c17f48449c8f6f6b32",
-    "wire_detection/core/component_classes.py": "362ac66ebc45a2d9736790c89c3c8d9c7622888d68362860d250c667f85e10ac"
+    "wire_detection/benchmark/join_eval_134.py": "635721f3c51bdf66ce31a9283c97f730489632425f1ef9a3a1454828a6cc3d47",
+    "wire_detection/benchmark/experiment_harness.py": "5e611f5cd6b060952d3544e9052842d647d7d6ba322e50a5da55699b31708890",
+    "wire_detection/benchmark/build_net_gt.py": "b25789f240490a2260b4dc84742f2e8c44b8c63a5b9dcad2265e9f12efcc4e99",
+    "wire_detection/core/join_strategies.py": "f113b5d4b1cb61032e1442947b6ef22797467c81f2e25be251d6a30b76c60dc6",
+    "wire_detection/core/join_graph.py": "a375a7e78b3c950db84d13a28469e7d5db37eab91cd1809c02e5b28420bbb5b6",
+    "wire_detection/core/component_assignment.py": "7095e5389e333475118ee52206b073aab27edd8cad5695b8c219225cda2c8dad",
+    "wire_detection/core/component_classes.py": "77ed20e2bd9fab606665d8efe60191e86612e37a2908e13147a0033be0b2c09f"
   },
-  "metadata_sha256": "1593e57c904f21644bab9a505710027874e8c0b673d922e10950b02cc00ecb9c",
-  "reference_sha256": "fc6d88ed502ce1dc0120c6a373dade83ebf09b29c390a02164dba95b4faa01d6",
+  "metadata_sha256": "aeaf4c9dae5d253971937fdb7307e71c8f9b750fa5dd0275f994551660e3866f",
+  "reference_sha256": "08b12f68b9169490da6627ca10d985c859a4b9f4b6824f2112e135926fad65c4",
   "examples": [
     {
       "id": "c5-d1-p1",
@@ -35,7 +35,7 @@
       "paired_label": "C5_D1_P1_jpg.rf.370be45374ab1493dff854c39b906b34.txt",
       "paired_label_equals_committed": true,
       "annotation_source": "ground_truth/component_labels/C5_D1_P1_jpg.txt",
-      "annotation_sha256": "69dc675536f0bb614c74faf05db41b96d76321d62c9028f40bce48fd0593fe2c",
+      "annotation_sha256": "988e468cc8e566fb6b7a9d8465f43183b7037c2205491f1be5ae68e0bbb836fa",
       "coordinate_dimensions": [
         704,
         704
@@ -52,7 +52,7 @@
       ],
       "preprocessing_stages": {
         "occluded": {
-          "image": "/examples/c5-d1-p1.occluded.png",
+          "image": "examples/c5-d1-p1.occluded.png",
           "sha256": "eacb74e5274736f48d0baaad9954f89ea303148b75ab871af8b90ccbce29b270",
           "width": 704,
           "height": 704,
@@ -63,7 +63,7 @@
           "description": "Full-frame local-median component occlusion"
         },
         "threshold": {
-          "image": "/examples/c5-d1-p1.threshold.png",
+          "image": "examples/c5-d1-p1.threshold.png",
           "sha256": "3f5e5f2016c7d1cf2380bb4aff9d54665629cbe363381215574afac1f418c85f",
           "width": 553,
           "height": 283,
@@ -74,7 +74,7 @@
           "description": "Native ROI Sauvola binary, before close; white foreground"
         },
         "closed": {
-          "image": "/examples/c5-d1-p1.closed.png",
+          "image": "examples/c5-d1-p1.closed.png",
           "sha256": "3f5e5f2016c7d1cf2380bb4aff9d54665629cbe363381215574afac1f418c85f",
           "width": 553,
           "height": 283,
@@ -97,7 +97,7 @@
       "paired_label": "C29_D2_P4_jpg.rf.1609856fe57cbec2f9ca298a018c2674.txt",
       "paired_label_equals_committed": true,
       "annotation_source": "ground_truth/component_labels/C29_D2_P4_jpg.txt",
-      "annotation_sha256": "60a95811796943ac095dc01b1191d7fe43fab52387a710cbcdcd32c8f0565287",
+      "annotation_sha256": "7864e6e4ad007eb4d70dd99f63b6e3d45ff77f9b649182a7601716035faf34a9",
       "coordinate_dimensions": [
         704,
         704
@@ -118,7 +118,7 @@
       ],
       "preprocessing_stages": {
         "occluded": {
-          "image": "/examples/c29-d2-p4.occluded.png",
+          "image": "examples/c29-d2-p4.occluded.png",
           "sha256": "0d92e88e5dde1ad53557bff596df6553a4a0247825957af60f365fcb05ec8927",
           "width": 704,
           "height": 704,
@@ -129,7 +129,7 @@
           "description": "Full-frame local-median component occlusion"
         },
         "threshold": {
-          "image": "/examples/c29-d2-p4.threshold.png",
+          "image": "examples/c29-d2-p4.threshold.png",
           "sha256": "2d9504678cc51d31de951e78f1260d22995aee5210d96292a95c7612eb6cb854",
           "width": 694,
           "height": 701,
@@ -140,7 +140,7 @@
           "description": "Native ROI Sauvola binary, before close; white foreground"
         },
         "closed": {
-          "image": "/examples/c29-d2-p4.closed.png",
+          "image": "examples/c29-d2-p4.closed.png",
           "sha256": "94171d674dbd4f51ddcee85318993ca8ec5f0a76bdc39e46e016ac795eb5bed3",
           "width": 694,
           "height": 701,
@@ -163,7 +163,7 @@
       "paired_label": "C84_D2_P1_jpg.rf.c3eb9db1eba987656970214378db8d50.txt",
       "paired_label_equals_committed": true,
       "annotation_source": "ground_truth/component_labels/C84_D2_P1_jpg.txt",
-      "annotation_sha256": "1d02e997e18b6a0b42410b61fe3676e96ba4258d55b65771159041d43ddbd8cd",
+      "annotation_sha256": "2706f0a1478c115bd362650054963cc8d14ac779090fa14a56d8b81c74974398",
       "coordinate_dimensions": [
         704,
         704
@@ -189,7 +189,7 @@
       ],
       "preprocessing_stages": {
         "occluded": {
-          "image": "/examples/c84-d2-p1.occluded.png",
+          "image": "examples/c84-d2-p1.occluded.png",
           "sha256": "c5900333f5a51dae2a93ae87e8f2542ad912fccbc801b0d19a5805935cfdae52",
           "width": 704,
           "height": 704,
@@ -200,7 +200,7 @@
           "description": "Full-frame local-median component occlusion"
         },
         "threshold": {
-          "image": "/examples/c84-d2-p1.threshold.png",
+          "image": "examples/c84-d2-p1.threshold.png",
           "sha256": "5a56a281bd185a2d9056ef8b7cd6e7b46e5594abf97c240bde08ecca827bda8e",
           "width": 615,
           "height": 662,
@@ -211,7 +211,7 @@
           "description": "Native ROI Sauvola binary, before close; white foreground"
         },
         "closed": {
-          "image": "/examples/c84-d2-p1.closed.png",
+          "image": "examples/c84-d2-p1.closed.png",
           "sha256": "d359283aeb651ec36fe49991a7368368fedb19fdc03a3fde03dd06a8ce6cc0cc",
           "width": 615,
           "height": 662,

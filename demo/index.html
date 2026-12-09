@@ -3,22 +3,24 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23087e78%27/%3E%3Cpath d=%27M5 16h6l2-5 3 10 3-10 2 5h6%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
       content="Circuit Digitization: deterministic wire extraction and endpoint-graph joining. IEEE Access research project and interactive examples."
     />
     <title>From Hand-Drawn Schematics to Structural Circuit Netlists</title>
-    <link rel="stylesheet" href="/template/bulma.min.css" />
-    <link rel="stylesheet" href="/template/nerfies.css" />
-    <script type="module" src="/src/paper.js"></script>
+    <link rel="stylesheet" href="template/bulma.min.css" />
+    <link rel="stylesheet" href="template/nerfies.css" />
+    <script type="module" src="./src/paper.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#abstract">Skip to research summary</a>
     <nav class="navbar" aria-label="Sections">
       <div class="container paper-nav">
         <a href="#method">Method</a><a href="#examples">Examples</a
-        ><a href="#results">Results</a><a href="#citation">Citation</a>
+        ><a href="#results">Results</a><a href="#citation">Citation</a
+        ><a class="nav-demo" href="explore.html">Try the demo</a>
       </div>
     </nav>
     <main>
@@ -80,6 +82,13 @@
                 <div class="publication-links">
                   <span class="link-block"
                     ><a
+                      class="button is-normal is-rounded is-demo"
+                      href="explore.html"
+                      >Interactive demo</a
+                    ></span
+                  >
+                  <span class="link-block"
+                    ><a
                       class="button is-normal is-rounded is-dark"
                       href="https://doi.org/10.1109/ACCESS.2026.3758721"
                       >Paper</a
@@ -106,13 +115,6 @@
                       >Dataset</a
                     ></span
                   >
-                  <span class="link-block"
-                    ><a
-                      class="button is-normal is-rounded is-dark"
-                      href="/explore.html"
-                      >Interactive demo</a
-                    ></span
-                  >
                 </div>
               </div>
             </div>
@@ -127,7 +129,7 @@
                 <div>
                   <p class="figure-label">Hand-drawn input</p>
                   <img
-                    src="/examples/c84-d2-p1.jpg"
+                    src="examples/c84-d2-p1.jpg"
                     alt="Dense transistor circuit drawn in blue ink on paper"
                     width="704"
                     height="704"
@@ -271,13 +273,15 @@
             ></figcaption>
           </figure>
           <p class="has-text-centered explore-link">
-            <a class="button is-dark is-rounded" href="/explore.html"
-              >Inspect, correct & export</a
+            <a class="button is-dark is-rounded" href="explore.html"
+              >Try it on your own drawing</a
             >
           </p>
           <p class="figure-note has-text-centered">
-            Editing tools are additions to the method. Uploads in the detailed
-            viewer are local previews; live inference is not connected.
+            The assisted demo runs the trained detector and this repository's
+            pipeline in your browser, then lets you correct the components,
+            wires and connections before export. The correction steps are
+            additions to the published method.
           </p>
         </div>
       </section>
@@ -359,7 +363,7 @@
             styles:
             <a href="https://creativecommons.org/licenses/by-sa/4.0/"
               >CC BY-SA 4.0</a
-            >. <a href="/template/NOTICE.md">Template attribution</a>.
+            >. <a href="template/NOTICE.md">Template attribution</a>.
           </p>
           <p>
             CGHD images and component annotations: Felix Thoma, Johannes Bayer
@@ -367,7 +371,7 @@
             <a href="https://doi.org/10.5281/zenodo.6385814"
               >CC BY 4.0 source dataset</a
             >.
-            <a href="/examples/ATTRIBUTION.md"
+            <a href="examples/ATTRIBUTION.md"
               >Example provenance, modifications and license details</a
             >. Pipeline code and original net annotations retain their separate
             licenses.

@@ -5,8 +5,17 @@ body {
   font-family: "Segoe UI", sans-serif;
   color: #363636;
 }
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid #ececec;
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(6px);
+}
 .paper-nav {
   display: flex;
+  align-items: center;
   justify-content: center;
   gap: 28px;
   min-height: 48px;
@@ -15,6 +24,26 @@ body {
 .navbar > .paper-nav {
   display: flex;
   justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 3.25rem;
+}
+.paper-nav a.nav-demo {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 600;
+}
+.button.is-demo {
+  background: #0f766e;
+  color: #fff;
+  border-color: transparent;
+  font-weight: 600;
+}
+.button.is-demo:hover {
+  background: #115e59;
+  color: #fff;
 }
 .paper-nav a {
   color: #555;
@@ -226,6 +255,12 @@ pre {
   .paper-nav {
     gap: 20px;
   }
+}
+@media (max-width: 600px) {
+  .teaser-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
   .example-controls {
     justify-content: flex-start;
   }
@@ -236,5 +271,19 @@ pre {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+.paper-nav a.nav-demo {
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .paper-nav {
+    gap: 18px;
+  }
+  .paper-nav a[href="#method"],
+  .paper-nav a[href="#examples"],
+  .paper-nav a[href="#results"] {
+    display: none;
   }
 }

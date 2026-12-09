@@ -2,8 +2,8 @@
   {
     "id": "c5-d1-p1",
     "title": "Simple two-resistor loop",
-    "image": "/examples/c5-d1-p1.jpg",
-    "preprocessed": "/examples/c5-d1-p1.occluded.png",
+    "image": "examples/c5-d1-p1.jpg",
+    "preprocessed": "examples/c5-d1-p1.occluded.png",
     "width": 704,
     "height": 704,
     "provenance": "Clean CGHD-1152-derived Roboflow benchmark image (not a GT overlay). Component boxes/labels are dataset annotations, NOT detector predictions. Wires and nets are fresh, uncorrected CPU pipeline predictions using those annotations (best_candidate_v4 / scale_completion), NOT end-to-end detection. Reference nets are separate human-verified annotations. Coordinates use the paired 704x704 image; ROI offsets restored. See ATTRIBUTION.md and c5-d1-p1.raw.json.",
@@ -238,8 +238,8 @@
   {
     "id": "c29-d2-p4",
     "title": "Bridge rectifier with switched load",
-    "image": "/examples/c29-d2-p4.jpg",
-    "preprocessed": "/examples/c29-d2-p4.occluded.png",
+    "image": "examples/c29-d2-p4.jpg",
+    "preprocessed": "examples/c29-d2-p4.occluded.png",
     "width": 704,
     "height": 704,
     "provenance": "Clean CGHD-1152-derived Roboflow benchmark image (not a GT overlay). Component boxes/labels are dataset annotations, NOT detector predictions. Wires and nets are fresh, uncorrected CPU pipeline predictions using those annotations (best_candidate_v4 / scale_completion), NOT end-to-end detection. Reference nets are separate human-verified annotations. Coordinates use the paired 704x704 image; ROI offsets restored. See ATTRIBUTION.md and c29-d2-p4.raw.json.",
@@ -833,8 +833,8 @@
   {
     "id": "c84-d2-p1",
     "title": "Dense transistor circuit on paper",
-    "image": "/examples/c84-d2-p1.jpg",
-    "preprocessed": "/examples/c84-d2-p1.occluded.png",
+    "image": "examples/c84-d2-p1.jpg",
+    "preprocessed": "examples/c84-d2-p1.occluded.png",
     "width": 704,
     "height": 704,
     "provenance": "Clean CGHD-1152-derived Roboflow benchmark image (not a GT overlay). Component boxes/labels are dataset annotations, NOT detector predictions. Wires and nets are fresh, uncorrected CPU pipeline predictions using those annotations (best_candidate_v4 / scale_completion), NOT end-to-end detection. Reference nets are separate human-verified annotations. Coordinates use the paired 704x704 image; ROI offsets restored. See ATTRIBUTION.md and c84-d2-p1.raw.json.",

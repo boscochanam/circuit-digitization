@@ -33,7 +33,7 @@ def validate(root):
         assert all(stages["threshold"][k] == stages["closed"][k]
                    for k in ["width", "height", "origin_in_image"])
         annotation = root / f"{e['id']}.annotations.txt"
-        assert hashlib.sha256(annotation.read_bytes()).hexdigest() == record["annotation_sha256"]
+        assert hashlib.sha256(annotation.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == record["annotation_sha256"]
         ids = {c["id"] for c in e["components"]}
         assert len(ids) == len(e["components"])
         for c, line in zip(e["components"], annotation.read_text().splitlines(), strict=True):

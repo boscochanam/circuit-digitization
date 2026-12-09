@@ -4,13 +4,18 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve, dirname, relative, sep, basename } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { validateExample } from "../src/state.js";
+import { validateExample } from "../src/examples.js";
 
 const publicRoot = fileURLToPath(new URL("../public/", import.meta.url));
 const repoRoot = fileURLToPath(new URL("../../", import.meta.url));
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const sha256 = (path) =>
   createHash("sha256").update(readFileSync(path)).digest("hex");
+// Text sources hash with LF line endings, so Windows (CRLF) checkouts verify too.
+const textSha256 = (path) =>
+  createHash("sha256")
+    .update(readFileSync(path, "latin1").replaceAll("\r\n", "\n"), "latin1")
+    .digest("hex");
 
 function filesBelow(root) {
   if (!existsSync(root)) return [];
@@ -41,13 +46,10 @@ for (const path of jsonFiles)
 function localAsset(url) {
   assert.equal(typeof url, "string");
   assert.ok(
-    url.startsWith("/") && !url.startsWith("//"),
-    `Non-local asset: ${url}`,
+    !/^[a-z][a-z0-9+.-]*:/i.test(url) && !url.startsWith("/"),
+    `Asset must be a relative local path: ${url}`,
   );
-  const path = resolve(
-    publicRoot,
-    "." + decodeURIComponent(url.split(/[?#]/)[0]),
-  );
+  const path = resolve(publicRoot, decodeURIComponent(url.split(/[?#]/)[0]));
   const rel = relative(publicRoot, path);
   assert.ok(
     rel && rel !== ".." && !rel.startsWith(".." + sep),
@@ -183,12 +185,12 @@ for (const { value: example, path } of examples) {
       "ground_truth/real_nets_verified.json",
     );
     assert.equal(
-      sha256(metadataPath),
+      textSha256(metadataPath),
       audit.metadata_sha256,
       "Benchmark metadata hash mismatch",
     );
     assert.equal(
-      sha256(referencePath),
+      textSha256(referencePath),
       audit.reference_sha256,
       "Reference source hash mismatch",
     );
@@ -198,7 +200,7 @@ for (const { value: example, path } of examples) {
     );
     for (const [source, hash] of Object.entries(audit.pipeline_source_sha256)) {
       assert.equal(
-        sha256(resolve(repoRoot, source)),
+        textSha256(resolve(repoRoot, source)),
         hash,
         `Pipeline source hash mismatch: ${source}`,
       );
@@ -230,12 +232,12 @@ for (const { value: example, path } of examples) {
       `${example.id}.annotations.txt`,
     );
     assert.equal(
-      sha256(annotationPath),
+      textSha256(annotationPath),
       record.annotation_sha256,
       "Annotation bytes differ from provenance",
     );
     assert.equal(
-      sha256(resolve(repoRoot, record.annotation_source)),
+      textSha256(resolve(repoRoot, record.annotation_source)),
       record.annotation_sha256,
       "Shipped annotation differs from committed source",
     );

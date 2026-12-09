@@ -1,5 +1,5 @@
 import "./paper.css";
-import { validateExample } from "./state.js";
+import { validateExample } from "./examples.js";
 const $ = (s) => document.querySelector(s);
 const ns = "http://www.w3.org/2000/svg";
 function node(tag, attrs) {
@@ -65,7 +65,7 @@ function visualization(example, stage) {
 }
 async function start() {
   try {
-    const response = await fetch("/examples/index.json");
+    const response = await fetch("examples/index.json");
     if (!response.ok) throw Error("Examples unavailable");
     const examples = (await response.json()).map(validateExample);
     const teaser =

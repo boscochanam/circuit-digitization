@@ -29,6 +29,11 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def text_digest(path):
+    """Line-ending-independent hash for text sources (CRLF checkouts hash like LF)."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
@@ -128,7 +133,7 @@ def main():
             if not cv2.imwrite(str(path), pixels):
                 raise RuntimeError(f"Failed to save preprocessing stage: {path}")
             assert (cv2.imread(str(path), cv2.IMREAD_GRAYSCALE) == pixels).all()
-            stages[stage] = {"image": f"/examples/{path.name}", "sha256": digest(path),
+            stages[stage] = {"image": f"examples/{path.name}", "sha256": digest(path),
                              "width": pixels.shape[1], "height": pixels.shape[0],
                              "origin_in_image": origin, "description": description}
         shutil.copyfile(image, OUT / f"{name}.jpg")
@@ -136,8 +141,8 @@ def main():
         write_json(OUT / f"{name}.raw.json", raw)
         write_json(OUT / f"{name}.reference.json", references[stem])
         example = {
-            "id": name, "title": title, "image": f"/examples/{name}.jpg",
-            "preprocessed": f"/examples/{name}.occluded.png",
+            "id": name, "title": title, "image": f"examples/{name}.jpg",
+            "preprocessed": f"examples/{name}.occluded.png",
             "width": w, "height": h,
             "provenance": (
                 "Clean CGHD-1152-derived Roboflow benchmark image (not a GT overlay). "
@@ -166,7 +171,7 @@ def main():
             "image_sha256": digest(image), "image_contains_embedded_gt": False,
             "paired_label": rec["hdc_label"], "paired_label_equals_committed": True,
             "annotation_source": label.relative_to(REPO).as_posix(),
-            "annotation_sha256": digest(label), "coordinate_dimensions": [w, h],
+            "annotation_sha256": text_digest(label), "coordinate_dimensions": [w, h],
             "coordinate_transform": "None beyond benchmark's existing resize/orientation. "
                 "parse_components int(normalized vertex * dimension), then OBB -> AABB. "
                 "detect_wires restores crop origin to every endpoint.",
@@ -209,8 +214,8 @@ def main():
         "redistribution_status": "Original CGHD Zenodo record 6385814 lists CC BY 4.0 and credited creators. "
             "Historical Roboflow export terms and complete chain of custody remain unverified. "
             "Attribution is supplied, not certification of redistribution clearance.",
-        "pipeline_source_sha256": {p: digest(REPO / p) for p in sources},
-        "metadata_sha256": digest(metadata_path), "reference_sha256": digest(reference_path),
+        "pipeline_source_sha256": {p: text_digest(REPO / p) for p in sources},
+        "metadata_sha256": text_digest(metadata_path), "reference_sha256": text_digest(reference_path),
         "examples": audit,
     })
     from validate_examples import validate
