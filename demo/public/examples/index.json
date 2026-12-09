@@ -1,0 +1,1892 @@
+[
+  {
+    "id": "c5-d1-p1",
+    "title": "Simple two-resistor loop",
+    "image": "/examples/c5-d1-p1.jpg",
+    "preprocessed": "/examples/c5-d1-p1.occluded.png",
+    "width": 704,
+    "height": 704,
+    "provenance": "Clean CGHD-1152-derived Roboflow benchmark image (not a GT overlay). Component boxes/labels are dataset annotations, NOT detector predictions. Wires and nets are fresh, uncorrected CPU pipeline predictions using those annotations (best_candidate_v4 / scale_completion), NOT end-to-end detection. Reference nets are separate human-verified annotations. Coordinates use the paired 704x704 image; ROI offsets restored. See ATTRIBUTION.md and c5-d1-p1.raw.json.",
+    "components": [
+      {
+        "id": "c0",
+        "label": "voltage-DC",
+        "bbox": [
+          162,
+          318,
+          127,
+          98
+        ]
+      },
+      {
+        "id": "c1",
+        "label": "resistor",
+        "bbox": [
+          391,
+          345,
+          41,
+          60
+        ]
+      },
+      {
+        "id": "c2",
+        "label": "resistor",
+        "bbox": [
+          397,
+          260,
+          42,
+          50
+        ]
+      },
+      {
+        "id": "c3",
+        "label": "text",
+        "bbox": [
+          71,
+          336,
+          75,
+          38
+        ]
+      },
+      {
+        "id": "c4",
+        "label": "text",
+        "bbox": [
+          459,
+          366,
+          145,
+          34
+        ]
+      },
+      {
+        "id": "c5",
+        "label": "text",
+        "bbox": [
+          451,
+          269,
+          142,
+          36
+        ]
+      },
+      {
+        "id": "c6",
+        "label": "junction",
+        "bbox": [
+          214,
+          445,
+          14,
+          16
+        ]
+      },
+      {
+        "id": "c7",
+        "label": "junction",
+        "bbox": [
+          406,
+          453,
+          18,
+          13
+        ]
+      },
+      {
+        "id": "c8",
+        "label": "junction",
+        "bbox": [
+          224,
+          203,
+          17,
+          14
+        ]
+      },
+      {
+        "id": "c9",
+        "label": "junction",
+        "bbox": [
+          424,
+          217,
+          20,
+          15
+        ]
+      }
+    ],
+    "wires": [
+      {
+        "id": "w0",
+        "a": [
+          242.0,
+          207.0
+        ],
+        "b": [
+          423.0,
+          221.0
+        ]
+      },
+      {
+        "id": "w1",
+        "a": [
+          230.0,
+          452.0
+        ],
+        "b": [
+          405.0,
+          457.0
+        ]
+      },
+      {
+        "id": "w2",
+        "a": [
+          229.0,
+          218.0
+        ],
+        "b": [
+          215.0,
+          317.0
+        ]
+      },
+      {
+        "id": "w3",
+        "a": [
+          425.0,
+          406.0
+        ],
+        "b": [
+          415.0,
+          452.0
+        ]
+      },
+      {
+        "id": "w4",
+        "a": [
+          420.0,
+          311.0
+        ],
+        "b": [
+          417.0,
+          344.0
+        ]
+      },
+      {
+        "id": "w5",
+        "a": [
+          224.0,
+          417.0
+        ],
+        "b": [
+          224.0,
+          444.0
+        ]
+      },
+      {
+        "id": "w6",
+        "a": [
+          429.0,
+          233.0
+        ],
+        "b": [
+          432.0,
+          258.0
+        ]
+      }
+    ],
+    "nets": [
+      {
+        "id": "net-0",
+        "members": [
+          "c0",
+          "c2"
+        ]
+      },
+      {
+        "id": "net-1",
+        "members": [
+          "c0",
+          "c1"
+        ]
+      },
+      {
+        "id": "net-2",
+        "members": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "referenceNets": [
+      {
+        "id": "reference-0",
+        "members": [
+          "c0",
+          "c2"
+        ]
+      },
+      {
+        "id": "reference-1",
+        "members": [
+          "c0",
+          "c1"
+        ]
+      },
+      {
+        "id": "reference-2",
+        "members": [
+          "c1",
+          "c2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c29-d2-p4",
+    "title": "Bridge rectifier with switched load",
+    "image": "/examples/c29-d2-p4.jpg",
+    "preprocessed": "/examples/c29-d2-p4.occluded.png",
+    "width": 704,
+    "height": 704,
+    "provenance": "Clean CGHD-1152-derived Roboflow benchmark image (not a GT overlay). Component boxes/labels are dataset annotations, NOT detector predictions. Wires and nets are fresh, uncorrected CPU pipeline predictions using those annotations (best_candidate_v4 / scale_completion), NOT end-to-end detection. Reference nets are separate human-verified annotations. Coordinates use the paired 704x704 image; ROI offsets restored. See ATTRIBUTION.md and c29-d2-p4.raw.json.",
+    "components": [
+      {
+        "id": "c0",
+        "label": "switch",
+        "bbox": [
+          509,
+          288,
+          41,
+          60
+        ]
+      },
+      {
+        "id": "c1",
+        "label": "crossover",
+        "bbox": [
+          54,
+          526,
+          41,
+          63
+        ]
+      },
+      {
+        "id": "c2",
+        "label": "voltage-AC",
+        "bbox": [
+          9,
+          119,
+          76,
+          72
+        ]
+      },
+      {
+        "id": "c3",
+        "label": "capacitor-unpolarized",
+        "bbox": [
+          504,
+          440,
+          46,
+          36
+        ]
+      },
+      {
+        "id": "c4",
+        "label": "diode",
+        "bbox": [
+          159,
+          174,
+          45,
+          48
+        ]
+      },
+      {
+        "id": "c5",
+        "label": "diode",
+        "bbox": [
+          161,
+          299,
+          48,
+          66
+        ]
+      },
+      {
+        "id": "c6",
+        "label": "diode",
+        "bbox": [
+          284,
+          340,
+          46,
+          55
+        ]
+      },
+      {
+        "id": "c7",
+        "label": "diode",
+        "bbox": [
+          299,
+          187,
+          46,
+          51
+        ]
+      },
+      {
+        "id": "c8",
+        "label": "diode-LED",
+        "bbox": [
+          625,
+          407,
+          59,
+          55
+        ]
+      },
+      {
+        "id": "c9",
+        "label": "junction",
+        "bbox": [
+          242,
+          549,
+          14,
+          16
+        ]
+      },
+      {
+        "id": "c10",
+        "label": "junction",
+        "bbox": [
+          244,
+          422,
+          15,
+          20
+        ]
+      },
+      {
+        "id": "c11",
+        "label": "junction",
+        "bbox": [
+          358,
+          266,
+          14,
+          19
+        ]
+      },
+      {
+        "id": "c12",
+        "label": "junction",
+        "bbox": [
+          254,
+          136,
+          13,
+          16
+        ]
+      },
+      {
+        "id": "c13",
+        "label": "junction",
+        "bbox": [
+          132,
+          232,
+          15,
+          22
+        ]
+      },
+      {
+        "id": "c14",
+        "label": "junction",
+        "bbox": [
+          85,
+          226,
+          16,
+          19
+        ]
+      },
+      {
+        "id": "c15",
+        "label": "junction",
+        "bbox": [
+          12,
+          539,
+          24,
+          29
+        ]
+      },
+      {
+        "id": "c16",
+        "label": "junction",
+        "bbox": [
+          48,
+          1,
+          23,
+          31
+        ]
+      },
+      {
+        "id": "c17",
+        "label": "junction",
+        "bbox": [
+          247,
+          50,
+          21,
+          33
+        ]
+      },
+      {
+        "id": "c18",
+        "label": "junction",
+        "bbox": [
+          74,
+          663,
+          26,
+          28
+        ]
+      },
+      {
+        "id": "c19",
+        "label": "junction",
+        "bbox": [
+          539,
+          642,
+          16,
+          19
+        ]
+      },
+      {
+        "id": "c20",
+        "label": "junction",
+        "bbox": [
+          668,
+          631,
+          15,
+          18
+        ]
+      },
+      {
+        "id": "c21",
+        "label": "junction",
+        "bbox": [
+          621,
+          339,
+          17,
+          20
+        ]
+      }
+    ],
+    "wires": [
+      {
+        "id": "w0",
+        "a": [
+          538.0,
+          655.0
+        ],
+        "b": [
+          101.0,
+          681.0
+        ]
+      },
+      {
+        "id": "w1",
+        "a": [
+          47.0,
+          192.0
+        ],
+        "b": [
+          22.0,
+          538.0
+        ]
+      },
+      {
+        "id": "w2",
+        "a": [
+          95.0,
+          246.0
+        ],
+        "b": [
+          87.0,
+          525.0
+        ]
+      },
+      {
+        "id": "w3",
+        "a": [
+          72.0,
+          16.0
+        ],
+        "b": [
+          246.0,
+          63.0
+        ]
+      },
+      {
+        "id": "w4",
+        "a": [
+          674.0,
+          630.0
+        ],
+        "b": [
+          653.0,
+          463.0
+        ]
+      },
+      {
+        "id": "w5",
+        "a": [
+          548.0,
+          641.0
+        ],
+        "b": [
+          530.0,
+          477.0
+        ]
+      },
+      {
+        "id": "w6",
+        "a": [
+          96.0,
+          559.0
+        ],
+        "b": [
+          241.0,
+          562.0
+        ]
+      },
+      {
+        "id": "w7",
+        "a": [
+          373.0,
+          276.0
+        ],
+        "b": [
+          508.0,
+          294.0
+        ]
+      },
+      {
+        "id": "w8",
+        "a": [
+          667.0,
+          645.0
+        ],
+        "b": [
+          556.0,
+          653.0
+        ]
+      },
+      {
+        "id": "w9",
+        "a": [
+          249.0,
+          443.0
+        ],
+        "b": [
+          251.0,
+          548.0
+        ]
+      },
+      {
+        "id": "w10",
+        "a": [
+          525.0,
+          439.0
+        ],
+        "b": [
+          518.0,
+          349.0
+        ]
+      },
+      {
+        "id": "w11",
+        "a": [
+          62.0,
+          34.0
+        ],
+        "b": [
+          51.0,
+          118.0
+        ]
+      },
+      {
+        "id": "w12",
+        "a": [
+          203.0,
+          366.0
+        ],
+        "b": [
+          243.0,
+          429.0
+        ]
+      },
+      {
+        "id": "w13",
+        "a": [
+          86.0,
+          591.0
+        ],
+        "b": [
+          87.0,
+          662.0
+        ]
+      },
+      {
+        "id": "w14",
+        "a": [
+          551.0,
+          341.0
+        ],
+        "b": [
+          620.0,
+          346.0
+        ]
+      },
+      {
+        "id": "w15",
+        "a": [
+          363.0,
+          286.0
+        ],
+        "b": [
+          326.0,
+          339.0
+        ]
+      },
+      {
+        "id": "w16",
+        "a": [
+          253.0,
+          143.0
+        ],
+        "b": [
+          205.0,
+          184.0
+        ]
+      },
+      {
+        "id": "w17",
+        "a": [
+          259.0,
+          84.0
+        ],
+        "b": [
+          257.0,
+          135.0
+        ]
+      },
+      {
+        "id": "w18",
+        "a": [
+          268.0,
+          148.0
+        ],
+        "b": [
+          302.0,
+          186.0
+        ]
+      },
+      {
+        "id": "w19",
+        "a": [
+          142.0,
+          255.0
+        ],
+        "b": [
+          169.0,
+          298.0
+        ]
+      },
+      {
+        "id": "w20",
+        "a": [
+          634.0,
+          360.0
+        ],
+        "b": [
+          640.0,
+          406.0
+        ]
+      },
+      {
+        "id": "w21",
+        "a": [
+          283.0,
+          390.0
+        ],
+        "b": [
+          258.0,
+          421.0
+        ]
+      },
+      {
+        "id": "w22",
+        "a": [
+          340.0,
+          239.0
+        ],
+        "b": [
+          362.0,
+          265.0
+        ]
+      },
+      {
+        "id": "w23",
+        "a": [
+          102.0,
+          236.0
+        ],
+        "b": [
+          131.0,
+          240.0
+        ]
+      },
+      {
+        "id": "w24",
+        "a": [
+          158.0,
+          218.0
+        ],
+        "b": [
+          142.0,
+          231.0
+        ]
+      },
+      {
+        "id": "w25",
+        "a": [
+          37.0,
+          551.0
+        ],
+        "b": [
+          53.0,
+          559.0
+        ]
+      }
+    ],
+    "nets": [
+      {
+        "id": "net-0",
+        "members": [
+          "c6",
+          "c7"
+        ]
+      },
+      {
+        "id": "net-1",
+        "members": [
+          "c2",
+          "c3",
+          "c5",
+          "c6",
+          "c8"
+        ]
+      },
+      {
+        "id": "net-2",
+        "members": [
+          "c4",
+          "c5"
+        ]
+      },
+      {
+        "id": "net-3",
+        "members": [
+          "c2",
+          "c4",
+          "c7"
+        ]
+      },
+      {
+        "id": "net-4",
+        "members": [
+          "c8"
+        ]
+      }
+    ],
+    "referenceNets": [
+      {
+        "id": "reference-0",
+        "members": [
+          "c3",
+          "c6",
+          "c7",
+          "c8"
+        ]
+      },
+      {
+        "id": "reference-1",
+        "members": [
+          "c2",
+          "c5",
+          "c6"
+        ]
+      },
+      {
+        "id": "reference-2",
+        "members": [
+          "c3",
+          "c4",
+          "c5",
+          "c8"
+        ]
+      },
+      {
+        "id": "reference-3",
+        "members": [
+          "c2",
+          "c4",
+          "c7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c84-d2-p1",
+    "title": "Dense transistor circuit on paper",
+    "image": "/examples/c84-d2-p1.jpg",
+    "preprocessed": "/examples/c84-d2-p1.occluded.png",
+    "width": 704,
+    "height": 704,
+    "provenance": "Clean CGHD-1152-derived Roboflow benchmark image (not a GT overlay). Component boxes/labels are dataset annotations, NOT detector predictions. Wires and nets are fresh, uncorrected CPU pipeline predictions using those annotations (best_candidate_v4 / scale_completion), NOT end-to-end detection. Reference nets are separate human-verified annotations. Coordinates use the paired 704x704 image; ROI offsets restored. See ATTRIBUTION.md and c84-d2-p1.raw.json.",
+    "components": [
+      {
+        "id": "c0",
+        "label": "text",
+        "bbox": [
+          104,
+          583,
+          32,
+          79
+        ]
+      },
+      {
+        "id": "c1",
+        "label": "text",
+        "bbox": [
+          283,
+          593,
+          30,
+          74
+        ]
+      },
+      {
+        "id": "c2",
+        "label": "text",
+        "bbox": [
+          599,
+          26,
+          28,
+          124
+        ]
+      },
+      {
+        "id": "c3",
+        "label": "text",
+        "bbox": [
+          664,
+          25,
+          30,
+          54
+        ]
+      },
+      {
+        "id": "c4",
+        "label": "text",
+        "bbox": [
+          140,
+          284,
+          22,
+          29
+        ]
+      },
+      {
+        "id": "c5",
+        "label": "junction",
+        "bbox": [
+          99,
+          140,
+          22,
+          15
+        ]
+      },
+      {
+        "id": "c6",
+        "label": "junction",
+        "bbox": [
+          267,
+          135,
+          26,
+          16
+        ]
+      },
+      {
+        "id": "c7",
+        "label": "junction",
+        "bbox": [
+          267,
+          157,
+          26,
+          14
+        ]
+      },
+      {
+        "id": "c8",
+        "label": "junction",
+        "bbox": [
+          212,
+          159,
+          19,
+          14
+        ]
+      },
+      {
+        "id": "c9",
+        "label": "junction",
+        "bbox": [
+          267,
+          241,
+          20,
+          14
+        ]
+      },
+      {
+        "id": "c10",
+        "label": "junction",
+        "bbox": [
+          267,
+          326,
+          22,
+          20
+        ]
+      },
+      {
+        "id": "c11",
+        "label": "junction",
+        "bbox": [
+          308,
+          288,
+          26,
+          19
+        ]
+      },
+      {
+        "id": "c12",
+        "label": "junction",
+        "bbox": [
+          354,
+          131,
+          26,
+          20
+        ]
+      },
+      {
+        "id": "c13",
+        "label": "junction",
+        "bbox": [
+          355,
+          241,
+          25,
+          18
+        ]
+      },
+      {
+        "id": "c14",
+        "label": "junction",
+        "bbox": [
+          358,
+          322,
+          24,
+          24
+        ]
+      },
+      {
+        "id": "c15",
+        "label": "junction",
+        "bbox": [
+          215,
+          450,
+          22,
+          14
+        ]
+      },
+      {
+        "id": "c16",
+        "label": "junction",
+        "bbox": [
+          271,
+          446,
+          23,
+          18
+        ]
+      },
+      {
+        "id": "c17",
+        "label": "junction",
+        "bbox": [
+          273,
+          490,
+          23,
+          20
+        ]
+      },
+      {
+        "id": "c18",
+        "label": "junction",
+        "bbox": [
+          342,
+          490,
+          23,
+          18
+        ]
+      },
+      {
+        "id": "c19",
+        "label": "junction",
+        "bbox": [
+          519,
+          134,
+          22,
+          14
+        ]
+      },
+      {
+        "id": "c20",
+        "label": "junction",
+        "bbox": [
+          523,
+          237,
+          23,
+          18
+        ]
+      },
+      {
+        "id": "c21",
+        "label": "junction",
+        "bbox": [
+          524,
+          322,
+          23,
+          17
+        ]
+      },
+      {
+        "id": "c22",
+        "label": "junction",
+        "bbox": [
+          531,
+          487,
+          22,
+          14
+        ]
+      },
+      {
+        "id": "c23",
+        "label": "junction",
+        "bbox": [
+          209,
+          288,
+          23,
+          16
+        ]
+      },
+      {
+        "id": "c24",
+        "label": "junction",
+        "bbox": [
+          633,
+          237,
+          22,
+          19
+        ]
+      },
+      {
+        "id": "c25",
+        "label": "junction",
+        "bbox": [
+          632,
+          322,
+          24,
+          16
+        ]
+      },
+      {
+        "id": "c26",
+        "label": "resistor",
+        "bbox": [
+          206,
+          181,
+          29,
+          34
+        ]
+      },
+      {
+        "id": "c27",
+        "label": "resistor",
+        "bbox": [
+          209,
+          383,
+          30,
+          36
+        ]
+      },
+      {
+        "id": "c28",
+        "label": "resistor",
+        "bbox": [
+          265,
+          181,
+          26,
+          38
+        ]
+      },
+      {
+        "id": "c29",
+        "label": "resistor",
+        "bbox": [
+          268,
+          384,
+          26,
+          46
+        ]
+      },
+      {
+        "id": "c30",
+        "label": "resistor",
+        "bbox": [
+          439,
+          131,
+          60,
+          20
+        ]
+      },
+      {
+        "id": "c31",
+        "label": "resistor",
+        "bbox": [
+          424,
+          488,
+          50,
+          17
+        ]
+      },
+      {
+        "id": "c32",
+        "label": "transistor-BJT",
+        "bbox": [
+          350,
+          204,
+          43,
+          29
+        ]
+      },
+      {
+        "id": "c33",
+        "label": "transistor-BJT",
+        "bbox": [
+          339,
+          394,
+          56,
+          43
+        ]
+      },
+      {
+        "id": "c34",
+        "label": "gnd",
+        "bbox": [
+          419,
+          199,
+          26,
+          20
+        ]
+      },
+      {
+        "id": "c35",
+        "label": "gnd",
+        "bbox": [
+          410,
+          417,
+          30,
+          22
+        ]
+      },
+      {
+        "id": "c36",
+        "label": "diode",
+        "bbox": [
+          408,
+          239,
+          27,
+          20
+        ]
+      },
+      {
+        "id": "c37",
+        "label": "diode",
+        "bbox": [
+          406,
+          324,
+          29,
+          23
+        ]
+      },
+      {
+        "id": "c38",
+        "label": "capacitor-unpolarized",
+        "bbox": [
+          575,
+          232,
+          30,
+          34
+        ]
+      },
+      {
+        "id": "c39",
+        "label": "capacitor-unpolarized",
+        "bbox": [
+          569,
+          315,
+          36,
+          32
+        ]
+      },
+      {
+        "id": "c40",
+        "label": "terminal",
+        "bbox": [
+          170,
+          287,
+          24,
+          23
+        ]
+      },
+      {
+        "id": "c41",
+        "label": "terminal",
+        "bbox": [
+          107,
+          554,
+          23,
+          25
+        ]
+      },
+      {
+        "id": "c42",
+        "label": "terminal",
+        "bbox": [
+          273,
+          550,
+          24,
+          28
+        ]
+      },
+      {
+        "id": "c43",
+        "label": "terminal",
+        "bbox": [
+          632,
+          105,
+          19,
+          12
+        ]
+      }
+    ],
+    "wires": [
+      {
+        "id": "w0",
+        "a": [
+          112.0,
+          156.0
+        ],
+        "b": [
+          119.0,
+          553.0
+        ]
+      },
+      {
+        "id": "w1",
+        "a": [
+          541.0,
+          340.0
+        ],
+        "b": [
+          545.0,
+          486.0
+        ]
+      },
+      {
+        "id": "w2",
+        "a": [
+          266.0,
+          144.0
+        ],
+        "b": [
+          122.0,
+          146.0
+        ]
+      },
+      {
+        "id": "w3",
+        "a": [
+          643.0,
+          118.0
+        ],
+        "b": [
+          644.0,
+          236.0
+        ]
+      },
+      {
+        "id": "w4",
+        "a": [
+          534.0,
+          149.0
+        ],
+        "b": [
+          532.0,
+          236.0
+        ]
+      },
+      {
+        "id": "w5",
+        "a": [
+          523.0,
+          334.0
+        ],
+        "b": [
+          436.0,
+          335.0
+        ]
+      },
+      {
+        "id": "w6",
+        "a": [
+          522.0,
+          247.0
+        ],
+        "b": [
+          436.0,
+          250.0
+        ]
+      },
+      {
+        "id": "w7",
+        "a": [
+          220.0,
+          305.0
+        ],
+        "b": [
+          219.0,
+          382.0
+        ]
+      },
+      {
+        "id": "w8",
+        "a": [
+          218.0,
+          216.0
+        ],
+        "b": [
+          218.0,
+          287.0
+        ]
+      },
+      {
+        "id": "w9",
+        "a": [
+          645.0,
+          258.0
+        ],
+        "b": [
+          643.0,
+          321.0
+        ]
+      },
+      {
+        "id": "w10",
+        "a": [
+          294.0,
+          142.0
+        ],
+        "b": [
+          353.0,
+          144.0
+        ]
+      },
+      {
+        "id": "w11",
+        "a": [
+          423.0,
+          495.0
+        ],
+        "b": [
+          366.0,
+          499.0
+        ]
+      },
+      {
+        "id": "w12",
+        "a": [
+          438.0,
+          142.0
+        ],
+        "b": [
+          381.0,
+          142.0
+        ]
+      },
+      {
+        "id": "w13",
+        "a": [
+          530.0,
+          496.0
+        ],
+        "b": [
+          475.0,
+          499.0
+        ]
+      },
+      {
+        "id": "w14",
+        "a": [
+          370.0,
+          152.0
+        ],
+        "b": [
+          366.0,
+          203.0
+        ]
+      },
+      {
+        "id": "w15",
+        "a": [
+          352.0,
+          438.0
+        ],
+        "b": [
+          353.0,
+          489.0
+        ]
+      },
+      {
+        "id": "w16",
+        "a": [
+          373.0,
+          347.0
+        ],
+        "b": [
+          368.0,
+          393.0
+        ]
+      },
+      {
+        "id": "w17",
+        "a": [
+          297.0,
+          501.0
+        ],
+        "b": [
+          341.0,
+          501.0
+        ]
+      },
+      {
+        "id": "w18",
+        "a": [
+          281.0,
+          256.0
+        ],
+        "b": [
+          311.0,
+          287.0
+        ]
+      },
+      {
+        "id": "w19",
+        "a": [
+          364.0,
+          260.0
+        ],
+        "b": [
+          332.0,
+          287.0
+        ]
+      },
+      {
+        "id": "w20",
+        "a": [
+          285.0,
+          511.0
+        ],
+        "b": [
+          283.0,
+          549.0
+        ]
+      },
+      {
+        "id": "w21",
+        "a": [
+          280.0,
+          347.0
+        ],
+        "b": [
+          281.0,
+          383.0
+        ]
+      },
+      {
+        "id": "w22",
+        "a": [
+          232.0,
+          166.0
+        ],
+        "b": [
+          266.0,
+          165.0
+        ]
+      },
+      {
+        "id": "w23",
+        "a": [
+          314.0,
+          308.0
+        ],
+        "b": [
+          290.0,
+          330.0
+        ]
+      },
+      {
+        "id": "w24",
+        "a": [
+          270.0,
+          459.0
+        ],
+        "b": [
+          238.0,
+          459.0
+        ]
+      },
+      {
+        "id": "w25",
+        "a": [
+          229.0,
+          420.0
+        ],
+        "b": [
+          228.0,
+          449.0
+        ]
+      },
+      {
+        "id": "w26",
+        "a": [
+          333.0,
+          308.0
+        ],
+        "b": [
+          358.0,
+          321.0
+        ]
+      },
+      {
+        "id": "w27",
+        "a": [
+          547.0,
+          247.0
+        ],
+        "b": [
+          574.0,
+          247.0
+        ]
+      },
+      {
+        "id": "w28",
+        "a": [
+          407.0,
+          250.0
+        ],
+        "b": [
+          381.0,
+          252.0
+        ]
+      },
+      {
+        "id": "w29",
+        "a": [
+          606.0,
+          248.0
+        ],
+        "b": [
+          632.0,
+          248.0
+        ]
+      },
+      {
+        "id": "w30",
+        "a": [
+          606.0,
+          330.0
+        ],
+        "b": [
+          631.0,
+          329.0
+        ]
+      },
+      {
+        "id": "w31",
+        "a": [
+          286.0,
+          465.0
+        ],
+        "b": [
+          283.0,
+          489.0
+        ]
+      },
+      {
+        "id": "w32",
+        "a": [
+          394.0,
+          210.0
+        ],
+        "b": [
+          418.0,
+          210.0
+        ]
+      },
+      {
+        "id": "w33",
+        "a": [
+          405.0,
+          335.0
+        ],
+        "b": [
+          383.0,
+          338.0
+        ]
+      },
+      {
+        "id": "w34",
+        "a": [
+          280.0,
+          220.0
+        ],
+        "b": [
+          278.0,
+          240.0
+        ]
+      },
+      {
+        "id": "w35",
+        "a": [
+          548.0,
+          333.0
+        ],
+        "b": [
+          568.0,
+          332.0
+        ]
+      },
+      {
+        "id": "w36",
+        "a": [
+          500.0,
+          141.0
+        ],
+        "b": [
+          518.0,
+          141.0
+        ]
+      },
+      {
+        "id": "w37",
+        "a": [
+          283.0,
+          445.0
+        ],
+        "b": [
+          284.0,
+          431.0
+        ]
+      },
+      {
+        "id": "w38",
+        "a": [
+          195.0,
+          299.0
+        ],
+        "b": [
+          208.0,
+          299.0
+        ]
+      },
+      {
+        "id": "w39",
+        "a": [
+          396.0,
+          428.0
+        ],
+        "b": [
+          409.0,
+          428.0
+        ]
+      },
+      {
+        "id": "w40",
+        "a": [
+          276.0,
+          180.0
+        ],
+        "b": [
+          276.0,
+          172.0
+        ]
+      },
+      {
+        "id": "w41",
+        "a": [
+          221.0,
+          180.0
+        ],
+        "b": [
+          220.0,
+          174.0
+        ]
+      }
+    ],
+    "nets": [
+      {
+        "id": "net-10",
+        "members": [
+          "c30",
+          "c32"
+        ]
+      },
+      {
+        "id": "net-11",
+        "members": [
+          "c26",
+          "c28"
+        ]
+      },
+      {
+        "id": "net-12",
+        "members": [
+          "c28",
+          "c29",
+          "c33",
+          "c36",
+          "c37"
+        ]
+      },
+      {
+        "id": "net-13",
+        "members": [
+          "c27",
+          "c29",
+          "c31",
+          "c33"
+        ]
+      },
+      {
+        "id": "net-14",
+        "members": [
+          "c30",
+          "c36",
+          "c38"
+        ]
+      },
+      {
+        "id": "net-15",
+        "members": [
+          "c31",
+          "c37",
+          "c39"
+        ]
+      },
+      {
+        "id": "net-16",
+        "members": [
+          "c26",
+          "c27"
+        ]
+      },
+      {
+        "id": "net-17",
+        "members": [
+          "c38",
+          "c39"
+        ]
+      },
+      {
+        "id": "net-18",
+        "members": [
+          "c32"
+        ]
+      },
+      {
+        "id": "net-19",
+        "members": [
+          "c32"
+        ]
+      },
+      {
+        "id": "net-20",
+        "members": [
+          "c33"
+        ]
+      }
+    ],
+    "referenceNets": [
+      {
+        "id": "reference-0",
+        "members": [
+          "c26",
+          "c28",
+          "c30",
+          "c32"
+        ]
+      },
+      {
+        "id": "reference-1",
+        "members": [
+          "c28",
+          "c29",
+          "c32",
+          "c33",
+          "c36",
+          "c37"
+        ]
+      },
+      {
+        "id": "reference-2",
+        "members": [
+          "c27",
+          "c29",
+          "c31",
+          "c33"
+        ]
+      },
+      {
+        "id": "reference-3",
+        "members": [
+          "c30",
+          "c36",
+          "c38"
+        ]
+      },
+      {
+        "id": "reference-4",
+        "members": [
+          "c31",
+          "c37",
+          "c39"
+        ]
+      },
+      {
+        "id": "reference-5",
+        "members": [
+          "c26",
+          "c27"
+        ]
+      },
+      {
+        "id": "reference-6",
+        "members": [
+          "c38",
+          "c39"
+        ]
+      }
+    ]
+  }
+]
