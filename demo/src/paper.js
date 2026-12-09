@@ -93,7 +93,7 @@ async function start() {
         img.src =
           stage === "occlusion"
             ? e.preprocessed
-            : `/examples/${e.id}.${stage}.png`;
+            : `examples/${e.id}.${stage}.png`;
         img.alt = `Actual ${stage} preprocessing output for ${e.title}`;
         $("#paper-output").append(img);
       } else $("#paper-output").append(visualization(e, stage));
