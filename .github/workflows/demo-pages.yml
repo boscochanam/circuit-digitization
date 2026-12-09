@@ -1,0 +1,101 @@
+name: Demo site
+
+# Builds demo/ (project page and assisted demo), checks it against the repository's
+# pipeline, and publishes it to GitHub Pages. Pull requests run the checks only.
+on:
+  push:
+    branches: [main]
+    paths: ["demo/**", "wire_detection/**", ".github/workflows/demo-pages.yml"]
+  pull_request:
+    paths: ["demo/**", "wire_detection/**", ".github/workflows/demo-pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: demo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: demo/package-lock.json
+      - run: npm ci
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The detector is exported from the published checkpoint (pinned revision and
+      # SHA-256 in scripts/export_model.py); the ONNX file is never committed.
+      - name: Restore exported detector
+        id: model
+        uses: actions/cache@v4
+        with:
+          path: demo/public/models/component-detector.onnx
+          key: detector-${{ hashFiles('demo/scripts/export_model.py') }}
+      - name: Install export tools
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
+          pip install ultralytics==8.4.67 onnx==1.18.0 onnxslim==0.1.94 onnxruntime==1.22.1 \
+            scipy==1.14.1 scikit-learn==1.6.1 pydantic==2.10.6
+      - name: Download checkpoint and export detector
+        run: |
+          curl -sSfL -o /tmp/detector.pt \
+            https://huggingface.co/boscochanam/circuit-component-detector/resolve/931b16d5123eef3900992cbeec2728c45d16a7d4/yolo26m_obb_16class_aug.pt
+          if [ "${{ steps.model.outputs.cache-hit }}" != "true" ]; then
+            python scripts/export_model.py /tmp/detector.pt
+          fi
+
+      - name: Unit and data tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Browser pipeline equals native pipeline
+        run: npm run test:pyodide
+      - name: Browser detector equals Ultralytics
+        run: python scripts/check_detector.py /tmp/detector.pt
+
+      - name: Browser tests
+        run: |
+          npx playwright install --with-deps chromium
+          npx vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          npx wait-on -t 60000 http://127.0.0.1:4173/explore.html
+          DEMO_URL=http://127.0.0.1:4173/ npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: demo/test-results/
+          if-no-files-found: ignore
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: demo/dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
