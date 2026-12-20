@@ -1,0 +1,621 @@
+{
+  "strategy": "scale_completion",
+  "config": {
+    "name": "best_candidate_v4",
+    "threshold_method": "sauvola",
+    "extra_threshold_methods": [],
+    "sauvola_k": 0.285,
+    "sauvola_window": 67,
+    "fallback_ks": [],
+    "threshold_block_size": 51,
+    "threshold_c": 12.0,
+    "threshold_blur": 3,
+    "close_kernel": 3,
+    "ccl_min_area": 28,
+    "dedup_angle": 12,
+    "dedup_dist": 8,
+    "crop_padding": 10,
+    "occlusion_margin": 0.15,
+    "normalize_mode": "none",
+    "endpoint_mode": "pca",
+    "dual_threshold_k": null,
+    "dedup_mode": "overlap",
+    "reconnect_enabled": false,
+    "reconnect_gap": 16.0,
+    "reconnect_angle": 8.0,
+    "reconnect_boundary_dist": 14.0,
+    "anchor_filter_enabled": true,
+    "anchor_endpoint_dist": 16.0,
+    "anchor_link_dist": 8.0,
+    "secondary_recovery_enabled": false,
+    "secondary_threshold_method": null,
+    "secondary_extra_threshold_methods": [],
+    "secondary_threshold_block_size": null,
+    "secondary_threshold_c": null,
+    "secondary_threshold_blur": null,
+    "secondary_topology_filter_enabled": false,
+    "secondary_recovery_overlap_dist": 10.0,
+    "secondary_recovery_anchor_dist": 16.0,
+    "secondary_recovery_link_dist": 12.0,
+    "secondary_require_both_anchors": false,
+    "secondary_parallel_reject_enabled": false,
+    "secondary_parallel_angle": 7.0,
+    "secondary_parallel_dist": 10.0,
+    "secondary_endpoint_novelty_radius": 10.0,
+    "secondary_topology_driven": false,
+    "secondary_endpoint_seed_radius": 8.0,
+    "secondary_endpoint_target_radius": 10.0,
+    "secondary_max_repairs_per_seed": 1,
+    "stroke_repair_enabled": false,
+    "stroke_repair_seed_radius": 8.0,
+    "stroke_repair_target_radius": 12.0,
+    "stroke_repair_max_gap": 42.0,
+    "stroke_repair_support_min": 1.18,
+    "stroke_repair_darkness_min": 0.57,
+    "stroke_repair_max_per_seed": 1,
+    "class_port_gating_enabled": false,
+    "recovery_complexity_gate_enabled": false,
+    "recovery_utility_min": 1.0,
+    "extraction_mode": "component",
+    "threshold_fusion_enabled": false,
+    "threshold_vote": 1,
+    "threshold_union_with_clahe": false,
+    "graph_min_path_len": 16.0,
+    "graph_anchor_bonus": 0.35,
+    "graph_support_bonus": 0.6,
+    "graph_cluster_dist": 12.0,
+    "graph_port_dist": 18.0,
+    "topology_filter_enabled": false,
+    "topology_endpoint_radius": 12.0,
+    "topology_support_min": 1.1,
+    "topology_overlap_dist": 10.0,
+    "hough_enabled": false,
+    "hough_threshold": 18,
+    "hough_min_line_length": 18,
+    "hough_max_line_gap": 6,
+    "endpoint_snap_enabled": false,
+    "endpoint_snap_dist": 14.0
+  },
+  "wires": [
+    [
+      [
+        242.0,
+        207.0
+      ],
+      [
+        423.0,
+        221.0
+      ]
+    ],
+    [
+      [
+        230.0,
+        452.0
+      ],
+      [
+        405.0,
+        457.0
+      ]
+    ],
+    [
+      [
+        229.0,
+        218.0
+      ],
+      [
+        215.0,
+        317.0
+      ]
+    ],
+    [
+      [
+        425.0,
+        406.0
+      ],
+      [
+        415.0,
+        452.0
+      ]
+    ],
+    [
+      [
+        420.0,
+        311.0
+      ],
+      [
+        417.0,
+        344.0
+      ]
+    ],
+    [
+      [
+        224.0,
+        417.0
+      ],
+      [
+        224.0,
+        444.0
+      ]
+    ],
+    [
+      [
+        429.0,
+        233.0
+      ],
+      [
+        432.0,
+        258.0
+      ]
+    ]
+  ],
+  "pins": [
+    {
+      "component_idx": 0,
+      "component_name": "voltage-DC",
+      "pin_idx": 0,
+      "pin_name": "pin0",
+      "x": 225,
+      "y": 342,
+      "rel_x": 0.0,
+      "rel_y": 0.5
+    },
+    {
+      "component_idx": 0,
+      "component_name": "voltage-DC",
+      "pin_idx": 1,
+      "pin_name": "pin1",
+      "x": 225,
+      "y": 391,
+      "rel_x": 0.0,
+      "rel_y": -0.5
+    },
+    {
+      "component_idx": 1,
+      "component_name": "resistor",
+      "pin_idx": 0,
+      "pin_name": "pin0",
+      "x": 411,
+      "y": 345,
+      "rel_x": 0.0,
+      "rel_y": 1.0
+    },
+    {
+      "component_idx": 1,
+      "component_name": "resistor",
+      "pin_idx": 1,
+      "pin_name": "pin1",
+      "x": 411,
+      "y": 405,
+      "rel_x": 0.0,
+      "rel_y": -1.0
+    },
+    {
+      "component_idx": 2,
+      "component_name": "resistor",
+      "pin_idx": 0,
+      "pin_name": "pin0",
+      "x": 418,
+      "y": 260,
+      "rel_x": 0.0,
+      "rel_y": 1.0
+    },
+    {
+      "component_idx": 2,
+      "component_name": "resistor",
+      "pin_idx": 1,
+      "pin_name": "pin1",
+      "x": 418,
+      "y": 310,
+      "rel_x": 0.0,
+      "rel_y": -1.0
+    },
+    {
+      "component_idx": 3,
+      "component_name": "text",
+      "pin_idx": 0,
+      "pin_name": "pin0",
+      "x": 108,
+      "y": 345,
+      "rel_x": 0.0,
+      "rel_y": 0.5
+    },
+    {
+      "component_idx": 3,
+      "component_name": "text",
+      "pin_idx": 1,
+      "pin_name": "pin1",
+      "x": 108,
+      "y": 364,
+      "rel_x": 0.0,
+      "rel_y": -0.5
+    },
+    {
+      "component_idx": 4,
+      "component_name": "text",
+      "pin_idx": 0,
+      "pin_name": "pin0",
+      "x": 531,
+      "y": 374,
+      "rel_x": 0.0,
+      "rel_y": 0.5
+    },
+    {
+      "component_idx": 4,
+      "component_name": "text",
+      "pin_idx": 1,
+      "pin_name": "pin1",
+      "x": 531,
+      "y": 391,
+      "rel_x": 0.0,
+      "rel_y": -0.5
+    },
+    {
+      "component_idx": 5,
+      "component_name": "text",
+      "pin_idx": 0,
+      "pin_name": "pin0",
+      "x": 522,
+      "y": 278,
+      "rel_x": 0.0,
+      "rel_y": 0.5
+    },
+    {
+      "component_idx": 5,
+      "component_name": "text",
+      "pin_idx": 1,
+      "pin_name": "pin1",
+      "x": 522,
+      "y": 296,
+      "rel_x": 0.0,
+      "rel_y": -0.5
+    },
+    {
+      "component_idx": 6,
+      "component_name": "junction",
+      "pin_idx": 0,
+      "pin_name": "pin0",
+      "x": 221,
+      "y": 453,
+      "rel_x": 0.0,
+      "rel_y": 0.0
+    },
+    {
+      "component_idx": 7,
+      "component_name": "junction",
+      "pin_idx": 0,
+      "pin_name": "pin0",
+      "x": 415,
+      "y": 459,
+      "rel_x": 0.0,
+      "rel_y": 0.0
+    },
+    {
+      "component_idx": 8,
+      "component_name": "junction",
+      "pin_idx": 0,
+      "pin_name": "pin0",
+      "x": 232,
+      "y": 210,
+      "rel_x": 0.0,
+      "rel_y": 0.0
+    },
+    {
+      "component_idx": 9,
+      "component_name": "junction",
+      "pin_idx": 0,
+      "pin_name": "pin0",
+      "x": 434,
+      "y": 224,
+      "rel_x": 0.0,
+      "rel_y": 0.0
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": 0,
+      "pins": [
+        {
+          "component_idx": 0,
+          "component_name": "voltage-DC",
+          "pin_idx": 0,
+          "pin_name": "pin0",
+          "x": 225,
+          "y": 342,
+          "rel_x": 0.0,
+          "rel_y": 0.5
+        },
+        {
+          "component_idx": 2,
+          "component_name": "resistor",
+          "pin_idx": 0,
+          "pin_name": "pin0",
+          "x": 418,
+          "y": 260,
+          "rel_x": 0.0,
+          "rel_y": 1.0
+        },
+        {
+          "component_idx": 8,
+          "component_name": "junction",
+          "pin_idx": 0,
+          "pin_name": "pin0",
+          "x": 232,
+          "y": 210,
+          "rel_x": 0.0,
+          "rel_y": 0.0
+        },
+        {
+          "component_idx": 9,
+          "component_name": "junction",
+          "pin_idx": 0,
+          "pin_name": "pin0",
+          "x": 434,
+          "y": 224,
+          "rel_x": 0.0,
+          "rel_y": 0.0
+        }
+      ],
+      "wires": [
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "node_id": 1,
+      "pins": [
+        {
+          "component_idx": 0,
+          "component_name": "voltage-DC",
+          "pin_idx": 1,
+          "pin_name": "pin1",
+          "x": 225,
+          "y": 391,
+          "rel_x": 0.0,
+          "rel_y": -0.5
+        },
+        {
+          "component_idx": 1,
+          "component_name": "resistor",
+          "pin_idx": 1,
+          "pin_name": "pin1",
+          "x": 411,
+          "y": 405,
+          "rel_x": 0.0,
+          "rel_y": -1.0
+        },
+        {
+          "component_idx": 6,
+          "component_name": "junction",
+          "pin_idx": 0,
+          "pin_name": "pin0",
+          "x": 221,
+          "y": 453,
+          "rel_x": 0.0,
+          "rel_y": 0.0
+        },
+        {
+          "component_idx": 7,
+          "component_name": "junction",
+          "pin_idx": 0,
+          "pin_name": "pin0",
+          "x": 415,
+          "y": 459,
+          "rel_x": 0.0,
+          "rel_y": 0.0
+        }
+      ],
+      "wires": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "node_id": 2,
+      "pins": [
+        {
+          "component_idx": 1,
+          "component_name": "resistor",
+          "pin_idx": 0,
+          "pin_name": "pin0",
+          "x": 411,
+          "y": 345,
+          "rel_x": 0.0,
+          "rel_y": 1.0
+        },
+        {
+          "component_idx": 2,
+          "component_name": "resistor",
+          "pin_idx": 1,
+          "pin_name": "pin1",
+          "x": 418,
+          "y": 310,
+          "rel_x": 0.0,
+          "rel_y": -1.0
+        }
+      ],
+      "wires": [
+        4
+      ]
+    },
+    {
+      "node_id": 3,
+      "pins": [
+        {
+          "component_idx": 3,
+          "component_name": "text",
+          "pin_idx": 0,
+          "pin_name": "pin0",
+          "x": 108,
+          "y": 345,
+          "rel_x": 0.0,
+          "rel_y": 0.5
+        }
+      ],
+      "wires": []
+    },
+    {
+      "node_id": 4,
+      "pins": [
+        {
+          "component_idx": 3,
+          "component_name": "text",
+          "pin_idx": 1,
+          "pin_name": "pin1",
+          "x": 108,
+          "y": 364,
+          "rel_x": 0.0,
+          "rel_y": -0.5
+        }
+      ],
+      "wires": []
+    },
+    {
+      "node_id": 5,
+      "pins": [
+        {
+          "component_idx": 4,
+          "component_name": "text",
+          "pin_idx": 0,
+          "pin_name": "pin0",
+          "x": 531,
+          "y": 374,
+          "rel_x": 0.0,
+          "rel_y": 0.5
+        }
+      ],
+      "wires": []
+    },
+    {
+      "node_id": 6,
+      "pins": [
+        {
+          "component_idx": 4,
+          "component_name": "text",
+          "pin_idx": 1,
+          "pin_name": "pin1",
+          "x": 531,
+          "y": 391,
+          "rel_x": 0.0,
+          "rel_y": -0.5
+        }
+      ],
+      "wires": []
+    },
+    {
+      "node_id": 7,
+      "pins": [
+        {
+          "component_idx": 5,
+          "component_name": "text",
+          "pin_idx": 0,
+          "pin_name": "pin0",
+          "x": 522,
+          "y": 278,
+          "rel_x": 0.0,
+          "rel_y": 0.5
+        }
+      ],
+      "wires": []
+    },
+    {
+      "node_id": 8,
+      "pins": [
+        {
+          "component_idx": 5,
+          "component_name": "text",
+          "pin_idx": 1,
+          "pin_name": "pin1",
+          "x": 522,
+          "y": 296,
+          "rel_x": 0.0,
+          "rel_y": -0.5
+        }
+      ],
+      "wires": []
+    }
+  ],
+  "pin_to_node": [
+    {
+      "component": 0,
+      "pin": "pin0",
+      "node": 0
+    },
+    {
+      "component": 0,
+      "pin": "pin1",
+      "node": 1
+    },
+    {
+      "component": 1,
+      "pin": "pin0",
+      "node": 2
+    },
+    {
+      "component": 1,
+      "pin": "pin1",
+      "node": 1
+    },
+    {
+      "component": 2,
+      "pin": "pin0",
+      "node": 0
+    },
+    {
+      "component": 2,
+      "pin": "pin1",
+      "node": 2
+    },
+    {
+      "component": 3,
+      "pin": "pin0",
+      "node": 3
+    },
+    {
+      "component": 3,
+      "pin": "pin1",
+      "node": 4
+    },
+    {
+      "component": 4,
+      "pin": "pin0",
+      "node": 5
+    },
+    {
+      "component": 4,
+      "pin": "pin1",
+      "node": 6
+    },
+    {
+      "component": 5,
+      "pin": "pin0",
+      "node": 7
+    },
+    {
+      "component": 5,
+      "pin": "pin1",
+      "node": 8
+    },
+    {
+      "component": 6,
+      "pin": "pin0",
+      "node": 1
+    },
+    {
+      "component": 7,
+      "pin": "pin0",
+      "node": 1
+    },
+    {
+      "component": 8,
+      "pin": "pin0",
+      "node": 0
+    },
+    {
+      "component": 9,
+      "pin": "pin0",
+      "node": 0
+    }
+  ]
+}

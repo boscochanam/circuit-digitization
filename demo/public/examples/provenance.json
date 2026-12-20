@@ -1,0 +1,229 @@
+{
+  "stored_results_inspected": {
+    "per_image_inputs_n31": "Dimensions, identity filename, statistics only; no pixels or raw geometry.",
+    "e2e_detected_n31": "Aggregate evaluation/decomposition; not used as detection geometry.",
+    "vlm_clean_rerun_n31_nets": "Stored raw VLM memberships exist; not mixed with fresh pipeline output.",
+    "net_gt_ui_overlays": "Embedded GT wire strokes; explicitly excluded as original images.",
+    "paper_pipeline_panels": "Composite GT-conditioned illustrations; not used as original images."
+  },
+  "limitations": [
+    "No local detector checkpoint or ultralytics: no new component detection.",
+    "Raw-image-to-benchmark transforms are not reconstructed; only exact paired export used.",
+    "Two examples are binary stroke-map exports, one is a photograph; none has GT overlays.",
+    "No confidence scores or simulated electrical values are invented.",
+    "No reference-connectivity-based image selection, snapping, filtering, or prediction repair. Display projection uses the benchmark's annotated electrical-component subset."
+  ],
+  "redistribution_status": "Original CGHD Zenodo record 6385814 lists CC BY 4.0 and credited creators. Historical Roboflow export terms and complete chain of custody remain unverified. Attribution is supplied, not certification of redistribution clearance.",
+  "pipeline_source_sha256": {
+    "wire_detection/benchmark/join_eval_134.py": "635721f3c51bdf66ce31a9283c97f730489632425f1ef9a3a1454828a6cc3d47",
+    "wire_detection/benchmark/experiment_harness.py": "5e611f5cd6b060952d3544e9052842d647d7d6ba322e50a5da55699b31708890",
+    "wire_detection/benchmark/build_net_gt.py": "b25789f240490a2260b4dc84742f2e8c44b8c63a5b9dcad2265e9f12efcc4e99",
+    "wire_detection/core/join_strategies.py": "f113b5d4b1cb61032e1442947b6ef22797467c81f2e25be251d6a30b76c60dc6",
+    "wire_detection/core/join_graph.py": "a375a7e78b3c950db84d13a28469e7d5db37eab91cd1809c02e5b28420bbb5b6",
+    "wire_detection/core/component_assignment.py": "7095e5389e333475118ee52206b073aab27edd8cad5695b8c219225cda2c8dad",
+    "wire_detection/core/component_classes.py": "77ed20e2bd9fab606665d8efe60191e86612e37a2908e13147a0033be0b2c09f"
+  },
+  "metadata_sha256": "aeaf4c9dae5d253971937fdb7307e71c8f9b750fa5dd0275f994551660e3866f",
+  "reference_sha256": "08b12f68b9169490da6627ca10d985c859a4b9f4b6824f2112e135926fad65c4",
+  "examples": [
+    {
+      "id": "c5-d1-p1",
+      "benchmark_id": "C5_D1_P1_jpg",
+      "image_source": "roboflow_test2/train/images/C5_D1_P1_jpg.rf.370be45374ab1493dff854c39b906b34.jpg",
+      "image_sha256": "85a65217e7bd6fb9e5802a3b5c50d8765d9d66997bf8fc4a49813ac81c748542",
+      "image_contains_embedded_gt": false,
+      "paired_label": "C5_D1_P1_jpg.rf.370be45374ab1493dff854c39b906b34.txt",
+      "paired_label_equals_committed": true,
+      "annotation_source": "ground_truth/component_labels/C5_D1_P1_jpg.txt",
+      "annotation_sha256": "988e468cc8e566fb6b7a9d8465f43183b7037c2205491f1be5ae68e0bbb836fa",
+      "coordinate_dimensions": [
+        704,
+        704
+      ],
+      "coordinate_transform": "None beyond benchmark's existing resize/orientation. parse_components int(normalized vertex * dimension), then OBB -> AABB. detect_wires restores crop origin to every endpoint.",
+      "components_kind": "ground-truth annotations, not model detections",
+      "wires_kind": "fresh raw CPU predictions conditioned on annotated components",
+      "nets_kind": "fresh raw CPU scale_completion nodes; electrical-component projection",
+      "reference_kind": "separate human-verified pin-level reference; component projection",
+      "electrical_indices": [
+        0,
+        1,
+        2
+      ],
+      "preprocessing_stages": {
+        "occluded": {
+          "image": "examples/c5-d1-p1.occluded.png",
+          "sha256": "eacb74e5274736f48d0baaad9954f89ea303148b75ab871af8b90ccbce29b270",
+          "width": 704,
+          "height": 704,
+          "origin_in_image": [
+            0,
+            0
+          ],
+          "description": "Full-frame local-median component occlusion"
+        },
+        "threshold": {
+          "image": "examples/c5-d1-p1.threshold.png",
+          "sha256": "3f5e5f2016c7d1cf2380bb4aff9d54665629cbe363381215574afac1f418c85f",
+          "width": 553,
+          "height": 283,
+          "origin_in_image": [
+            61,
+            193
+          ],
+          "description": "Native ROI Sauvola binary, before close; white foreground"
+        },
+        "closed": {
+          "image": "examples/c5-d1-p1.closed.png",
+          "sha256": "3f5e5f2016c7d1cf2380bb4aff9d54665629cbe363381215574afac1f418c85f",
+          "width": 553,
+          "height": 283,
+          "origin_in_image": [
+            61,
+            193
+          ],
+          "description": "Native ROI threshold plus morphological close, actual extraction mask"
+        }
+      },
+      "projected_memberships_match_reference": true,
+      "component_projection_warning": "Members omit pin identities; one component may belong to several nets. Empty non-electrical nodes are omitted; singletons retained. Full raw nodes/pins and reference pins are preserved in separate sidecars."
+    },
+    {
+      "id": "c29-d2-p4",
+      "benchmark_id": "C29_D2_P4_jpg",
+      "image_source": "roboflow_test2/train/images/C29_D2_P4_jpg.rf.1609856fe57cbec2f9ca298a018c2674.jpg",
+      "image_sha256": "2ae332db1dfd2d2b937b2857e49374527e74532e092fc0c733c702b2cc9fdd6b",
+      "image_contains_embedded_gt": false,
+      "paired_label": "C29_D2_P4_jpg.rf.1609856fe57cbec2f9ca298a018c2674.txt",
+      "paired_label_equals_committed": true,
+      "annotation_source": "ground_truth/component_labels/C29_D2_P4_jpg.txt",
+      "annotation_sha256": "7864e6e4ad007eb4d70dd99f63b6e3d45ff77f9b649182a7601716035faf34a9",
+      "coordinate_dimensions": [
+        704,
+        704
+      ],
+      "coordinate_transform": "None beyond benchmark's existing resize/orientation. parse_components int(normalized vertex * dimension), then OBB -> AABB. detect_wires restores crop origin to every endpoint.",
+      "components_kind": "ground-truth annotations, not model detections",
+      "wires_kind": "fresh raw CPU predictions conditioned on annotated components",
+      "nets_kind": "fresh raw CPU scale_completion nodes; electrical-component projection",
+      "reference_kind": "separate human-verified pin-level reference; component projection",
+      "electrical_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "preprocessing_stages": {
+        "occluded": {
+          "image": "examples/c29-d2-p4.occluded.png",
+          "sha256": "0d92e88e5dde1ad53557bff596df6553a4a0247825957af60f365fcb05ec8927",
+          "width": 704,
+          "height": 704,
+          "origin_in_image": [
+            0,
+            0
+          ],
+          "description": "Full-frame local-median component occlusion"
+        },
+        "threshold": {
+          "image": "examples/c29-d2-p4.threshold.png",
+          "sha256": "2d9504678cc51d31de951e78f1260d22995aee5210d96292a95c7612eb6cb854",
+          "width": 694,
+          "height": 701,
+          "origin_in_image": [
+            0,
+            0
+          ],
+          "description": "Native ROI Sauvola binary, before close; white foreground"
+        },
+        "closed": {
+          "image": "examples/c29-d2-p4.closed.png",
+          "sha256": "94171d674dbd4f51ddcee85318993ca8ec5f0a76bdc39e46e016ac795eb5bed3",
+          "width": 694,
+          "height": 701,
+          "origin_in_image": [
+            0,
+            0
+          ],
+          "description": "Native ROI threshold plus morphological close, actual extraction mask"
+        }
+      },
+      "projected_memberships_match_reference": false,
+      "component_projection_warning": "Members omit pin identities; one component may belong to several nets. Empty non-electrical nodes are omitted; singletons retained. Full raw nodes/pins and reference pins are preserved in separate sidecars."
+    },
+    {
+      "id": "c84-d2-p1",
+      "benchmark_id": "C84_D2_P1_jpg",
+      "image_source": "roboflow_test2/train/images/C84_D2_P1_jpg.rf.c3eb9db1eba987656970214378db8d50.jpg",
+      "image_sha256": "865a82308700105c8343323375d0c24e314b8b172df18e9fd34d41c7453441c4",
+      "image_contains_embedded_gt": false,
+      "paired_label": "C84_D2_P1_jpg.rf.c3eb9db1eba987656970214378db8d50.txt",
+      "paired_label_equals_committed": true,
+      "annotation_source": "ground_truth/component_labels/C84_D2_P1_jpg.txt",
+      "annotation_sha256": "2706f0a1478c115bd362650054963cc8d14ac779090fa14a56d8b81c74974398",
+      "coordinate_dimensions": [
+        704,
+        704
+      ],
+      "coordinate_transform": "None beyond benchmark's existing resize/orientation. parse_components int(normalized vertex * dimension), then OBB -> AABB. detect_wires restores crop origin to every endpoint.",
+      "components_kind": "ground-truth annotations, not model detections",
+      "wires_kind": "fresh raw CPU predictions conditioned on annotated components",
+      "nets_kind": "fresh raw CPU scale_completion nodes; electrical-component projection",
+      "reference_kind": "separate human-verified pin-level reference; component projection",
+      "electrical_indices": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        36,
+        37,
+        38,
+        39
+      ],
+      "preprocessing_stages": {
+        "occluded": {
+          "image": "examples/c84-d2-p1.occluded.png",
+          "sha256": "c5900333f5a51dae2a93ae87e8f2542ad912fccbc801b0d19a5805935cfdae52",
+          "width": 704,
+          "height": 704,
+          "origin_in_image": [
+            0,
+            0
+          ],
+          "description": "Full-frame local-median component occlusion"
+        },
+        "threshold": {
+          "image": "examples/c84-d2-p1.threshold.png",
+          "sha256": "5a56a281bd185a2d9056ef8b7cd6e7b46e5594abf97c240bde08ecca827bda8e",
+          "width": 615,
+          "height": 662,
+          "origin_in_image": [
+            89,
+            15
+          ],
+          "description": "Native ROI Sauvola binary, before close; white foreground"
+        },
+        "closed": {
+          "image": "examples/c84-d2-p1.closed.png",
+          "sha256": "d359283aeb651ec36fe49991a7368368fedb19fdc03a3fde03dd06a8ce6cc0cc",
+          "width": 615,
+          "height": 662,
+          "origin_in_image": [
+            89,
+            15
+          ],
+          "description": "Native ROI threshold plus morphological close, actual extraction mask"
+        }
+      },
+      "projected_memberships_match_reference": false,
+      "component_projection_warning": "Members omit pin identities; one component may belong to several nets. Empty non-electrical nodes are omitted; singletons retained. Full raw nodes/pins and reference pins are preserved in separate sidecars."
+    }
+  ]
+}

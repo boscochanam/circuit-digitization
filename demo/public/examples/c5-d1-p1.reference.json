@@ -1,0 +1,63 @@
+{
+  "nets": [
+    [
+      [
+        0,
+        "e"
+      ],
+      [
+        2,
+        "e"
+      ]
+    ],
+    [
+      [
+        0,
+        "e"
+      ],
+      [
+        1,
+        "e"
+      ]
+    ],
+    [
+      [
+        1,
+        "e"
+      ],
+      [
+        2,
+        "e"
+      ]
+    ]
+  ],
+  "n_components": 10,
+  "electrical_idxs": [
+    0,
+    1,
+    2
+  ],
+  "components": {
+    "0": {
+      "type": "voltage-DC",
+      "cx": 0.3203,
+      "cy": 0.5213
+    },
+    "1": {
+      "type": "resistor",
+      "cx": 0.5845,
+      "cy": 0.5327
+    },
+    "2": {
+      "type": "resistor",
+      "cx": 0.5938,
+      "cy": 0.4048
+    }
+  },
+  "img_wh": [
+    704,
+    704
+  ],
+  "n_wires": 7,
+  "source": "human-verified (UI)"
+}

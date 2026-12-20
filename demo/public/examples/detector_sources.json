@@ -1,0 +1,77 @@
+{
+  "c5-d1-p1": {
+    "image": "examples/c5-d1-p1.original.jpg",
+    "source": "CGHD1152 drafter_1/images/C5_D1_P1.jpg (unmodified)",
+    "sha256": "af8578463995b996b0d56cff0afd0c95d55021ce6831c3aeafc54ed90bd218ce",
+    "geometry": {
+      "W": 960,
+      "H": 1280,
+      "bench_w": 704,
+      "bench_h": 704,
+      "transform": "flipud",
+      "Minv": [
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    "geometry_source": "docs/research/experiments/revision2/e2e_detected_n31.json per_image.C5_D1_P1_jpg.geometry"
+  },
+  "c29-d2-p4": {
+    "image": "examples/c29-d2-p4.original.jpg",
+    "source": "CGHD1152 drafter_3/images/C29_D2_P4.jpg (unmodified)",
+    "sha256": "3fee2d7d68d09f4c3581d4c3286998f85b7d9ea7c28da720c7a9eda3848958aa",
+    "geometry": {
+      "W": 1600,
+      "H": 1229,
+      "bench_w": 704,
+      "bench_h": 704,
+      "transform": "id",
+      "Minv": [
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    "geometry_source": "docs/research/experiments/revision2/e2e_detected_n31.json per_image.C29_D2_P4_jpg.geometry"
+  },
+  "c84-d2-p1": {
+    "image": "examples/c84-d2-p1.original.jpg",
+    "source": "CGHD1152 drafter_7/images/C84_D2_P1.jpg (unmodified)",
+    "sha256": "f3fe9d47c94c193fcc0ad1016379c6c21e2806c1cf940c1d00b74d2f88b986a2",
+    "geometry": {
+      "W": 1161,
+      "H": 852,
+      "bench_w": 704,
+      "bench_h": 704,
+      "transform": "transpose",
+      "Minv": [
+        [
+          0.9999656677246094,
+          -1.0413486052129883e-05,
+          0.02355540543794632
+        ],
+        [
+          2.1201203708187677e-06,
+          1.0000399351119995,
+          0.9971773028373718
+        ]
+      ]
+    },
+    "geometry_source": "docs/research/experiments/revision2/e2e_detected_n31.json per_image.C84_D2_P1_jpg.geometry"
+  }
+}
