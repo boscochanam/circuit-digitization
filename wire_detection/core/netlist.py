@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 import numpy as np
 from sklearn.cluster import DBSCAN
 
+from wire_detection.core import wire_fast as WF
+
 
 # ═══════════════════════════════════════════════
 # PIN DEFINITIONS (static approach — fallback)
@@ -204,20 +206,34 @@ def discover_pins(
                     rel_x=0.0, rel_y=0.0,
                 ))
         else:
-            clustering = DBSCAN(eps=cluster_radius, min_samples=1).fit(pts)
-            for label in set(clustering.labels_):
-                if label == -1:
-                    continue
-                cpts = pts[clustering.labels_ == label]
-                px, py = int(np.mean(cpts[:, 0])), int(np.mean(cpts[:, 1]))
-                if (px, py) not in claimed_positions:
-                    claimed_positions.add((px, py))
-                    all_pins.append(DiscoveredPin(
-                        component_idx=ci, component_name=type_name,
-                        pin_idx=len([p for p in all_pins if p.component_idx == ci]),
-                        x=px, y=py,
-                        rel_x=0.0, rel_y=0.0,
-                    ))
+            if np.issubdtype(pts.dtype, np.integer):
+                labels_arr, cent = WF.dbscan_single(pts.astype(np.int64), float(cluster_radius))
+                labels_list = [int(v) for v in labels_arr]
+                for label in range(len(cent)):
+                    px, py = int(cent[label, 0]), int(cent[label, 1])
+                    if (px, py) not in claimed_positions:
+                        claimed_positions.add((px, py))
+                        all_pins.append(DiscoveredPin(
+                            component_idx=ci, component_name=type_name,
+                            pin_idx=len([p for p in all_pins if p.component_idx == ci]),
+                            x=px, y=py,
+                            rel_x=0.0, rel_y=0.0,
+                        ))
+            else:
+                clustering = DBSCAN(eps=cluster_radius, min_samples=1).fit(pts)
+                for label in set(clustering.labels_):
+                    if label == -1:
+                        continue
+                    cpts = pts[clustering.labels_ == label]
+                    px, py = int(np.mean(cpts[:, 0])), int(np.mean(cpts[:, 1]))
+                    if (px, py) not in claimed_positions:
+                        claimed_positions.add((px, py))
+                        all_pins.append(DiscoveredPin(
+                            component_idx=ci, component_name=type_name,
+                            pin_idx=len([p for p in all_pins if p.component_idx == ci]),
+                            x=px, y=py,
+                            rel_x=0.0, rel_y=0.0,
+                        ))
 
     return all_pins
 

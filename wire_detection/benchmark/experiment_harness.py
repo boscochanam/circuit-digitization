@@ -11,6 +11,7 @@ import numpy as np
 from skimage.morphology import skeletonize
 
 from wire_detection.benchmark import reference_pipeline as ref
+from wire_detection.core import wire_fast as WF
 from wire_detection.sdg.generator import SDG, SDGConfig
 
 
@@ -178,6 +179,9 @@ def sauvola_binary(image: np.ndarray, k: float, window: int) -> np.ndarray:
     img_f = image.astype(np.float32)
     window = ensure_odd(max(window, 3))
     mean = cv2.boxFilter(img_f, -1, (window, window), normalize=True)
+    if image.dtype == np.uint8:
+        sqr = cv2.boxFilter(WF.square_f32(img_f), -1, (window, window), normalize=True)
+        return WF.sauvola_mask(image, mean, sqr, float(k))
     sqr = cv2.boxFilter(img_f ** 2, -1, (window, window), normalize=True)
     std = np.sqrt(np.maximum(sqr - mean ** 2, 0))
     bw = (image > mean * (1 + k * (std / 128 - 1))).astype(np.uint8) * 255
@@ -231,7 +235,10 @@ def build_component_mask(
         sy = max(0, y1 - margin_y)
         ex = min(w, x2 + margin_x)
         ey = min(h, y2 + margin_y)
-        fill_color = int(np.median(gray[sy:ey, sx:ex])) if (ey - sy) * (ex - sx) > 0 else 255
+        if (ey - sy) * (ex - sx) > 0:
+            fill_color = WF.median_u8(gray, sy, sx, ey, ex) if gray.dtype == np.uint8 else int(np.median(gray[sy:ey, sx:ex]))
+        else:
+            fill_color = 255
         cv2.fillPoly(occluded, [np.array(polygon, dtype=np.int32)], fill_color)
     return occluded
 
@@ -296,13 +303,8 @@ def contour_line_pca(cnt: np.ndarray) -> tuple[tuple[int, int], tuple[int, int]]
     proj = centered @ direction
     p1 = mean + direction * np.min(proj)
     p2 = mean + direction * np.max(proj)
-
-    def nearest_contour(point: np.ndarray) -> tuple[int, int]:
-        dists = np.sum((pts - point) ** 2, axis=1)
-        nearest = pts[int(np.argmin(dists))]
-        return int(nearest[0]), int(nearest[1])
-
-    return nearest_contour(p1), nearest_contour(p2)
+    x1, y1, x2, y2 = WF.nearest_two(np.ascontiguousarray(pts), p1[0], p1[1], p2[0], p2[1])
+    return (int(x1), int(y1)), (int(x2), int(y2))
 
 
 def extract_line_from_component(mask: np.ndarray, endpoint_mode: str) -> tuple[tuple[int, int], tuple[int, int]] | None:
@@ -339,30 +341,10 @@ def dedup_overlap(
 ) -> list[tuple[tuple[int, int], tuple[int, int]]]:
     if len(lines) < 2:
         return lines
-
     kept = sorted(lines, key=line_length, reverse=True)
-    result: list[tuple[tuple[int, int], tuple[int, int]]] = []
-    angle_thresh_rad = math.radians(angle_thresh)
-
-    for candidate in kept:
-        cand_angle = line_angle(candidate)
-        redundant = False
-        for accepted in result:
-            if angle_delta(cand_angle, line_angle(accepted)) > angle_thresh_rad:
-                continue
-            d1 = ref._point_to_segment_dist(candidate[0], accepted[0], accepted[1])
-            d2 = ref._point_to_segment_dist(candidate[1], accepted[0], accepted[1])
-            overlap_like = (
-                d1 <= dist_thresh
-                and d2 <= dist_thresh
-                and line_length(candidate) <= line_length(accepted) * 1.10
-            )
-            if overlap_like:
-                redundant = True
-                break
-        if not redundant:
-            result.append(candidate)
-    return result
+    arr = np.asarray(kept, dtype=np.float64).reshape(-1, 2, 2)
+    keep_idx = WF.dedup_overlap_keep(arr, math.radians(angle_thresh), dist_thresh)
+    return [kept[i] for i in keep_idx]
 
 
 def endpoint_near_component(
@@ -519,19 +501,39 @@ def filter_component_connected_lines(
     if not cfg.anchor_filter_enabled or not lines or not components:
         return lines
 
-    anchored = [
-        idx for idx, line in enumerate(lines)
-        if line_component_anchored(line, components, cfg.anchor_endpoint_dist, cfg)
-    ]
-    if not anchored:
-        return lines
-
-    adjacency = {idx: set() for idx in range(len(lines))}
-    for i in range(len(lines)):
-        for j in range(i + 1, len(lines)):
-            if line_linked(lines[i], lines[j], cfg.anchor_link_dist):
-                adjacency[i].add(j)
-                adjacency[j].add(i)
+    if not cfg.class_port_gating_enabled:
+        arr = np.asarray(lines, dtype=np.float64).reshape(-1, 2, 2)
+        ports = []
+        for _cls, _poly, (x1, y1, x2, y2) in components:
+            cx = (x1 + x2) // 2
+            cy = (y1 + y2) // 2
+            ports.append(((cx, y1), (cx, y2), (x1, cy), (x2, cy)))
+        pm = np.asarray(ports, dtype=np.float64)
+        amask = WF.anchored_mask(arr, pm, float(cfg.anchor_endpoint_dist))
+        anchored = [idx for idx in range(len(lines)) if amask[idx]]
+        if not anchored:
+            return lines
+        lm = WF.linked_matrix(arr, float(cfg.anchor_link_dist))
+        adjacency = {idx: set() for idx in range(len(lines))}
+        for i in range(len(lines)):
+            row = lm[i]
+            for j in range(i + 1, len(lines)):
+                if row[j]:
+                    adjacency[i].add(j)
+                    adjacency[j].add(i)
+    else:
+        anchored = [
+            idx for idx, line in enumerate(lines)
+            if line_component_anchored(line, components, cfg.anchor_endpoint_dist, cfg)
+        ]
+        if not anchored:
+            return lines
+        adjacency = {idx: set() for idx in range(len(lines))}
+        for i in range(len(lines)):
+            for j in range(i + 1, len(lines)):
+                if line_linked(lines[i], lines[j], cfg.anchor_link_dist):
+                    adjacency[i].add(j)
+                    adjacency[j].add(i)
 
     keep = set(anchored)
     frontier = list(anchored)
@@ -1183,8 +1185,14 @@ def build_binary_masks(image: np.ndarray, cfg: ExperimentConfig) -> list[np.ndar
 def fuse_masks(masks: list[np.ndarray], vote: int) -> tuple[np.ndarray, np.ndarray]:
     if not masks:
         raise ValueError("At least one mask is required")
-    stack = np.stack([(m > 0).astype(np.uint8) for m in masks], axis=0)
-    support = np.sum(stack, axis=0).astype(np.float32)
+    if len(masks) == 1:
+        b = masks[0] > 0
+        support = b.astype(np.float32)
+        fused = b.astype(np.uint8) * 255
+        return fused, support
+    support = np.zeros(masks[0].shape, dtype=np.float32)
+    for m in masks:
+        support += (m > 0)
     fused = (support >= max(vote, 1)).astype(np.uint8) * 255
     return fused, support
 
@@ -1320,6 +1328,21 @@ def extract_lines_from_hough(
     return candidates
 
 
+def _extract_line_from_component_roi(
+    mask: np.ndarray, endpoint_mode: str, ox: int, oy: int
+) -> tuple[tuple[int, int], tuple[int, int]] | None:
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not contours:
+        return None
+    cnt = max(contours, key=cv2.contourArea)
+    cnt = cnt + np.array([ox, oy], dtype=cnt.dtype)
+    if endpoint_mode == "pca":
+        pair = contour_line_pca(cnt)
+        if pair is not None:
+            return pair
+    return contour_line_extremal(cnt)
+
+
 def extract_lines_from_components(
     masks: list[np.ndarray],
     local_components: list[tuple[int, list[tuple[int, int]], tuple[int, int, int, int]]],
@@ -1332,8 +1355,12 @@ def extract_lines_from_components(
         for lab_idx in range(1, nlab):
             if stats[lab_idx, cv2.CC_STAT_AREA] < cfg.ccl_min_area:
                 continue
-            mask = (labels == lab_idx).astype(np.uint8) * 255
-            pair = extract_line_from_component(mask, cfg.endpoint_mode)
+            left = int(stats[lab_idx, cv2.CC_STAT_LEFT])
+            top = int(stats[lab_idx, cv2.CC_STAT_TOP])
+            width = int(stats[lab_idx, cv2.CC_STAT_WIDTH])
+            height = int(stats[lab_idx, cv2.CC_STAT_HEIGHT])
+            mask = (labels[top:top + height, left:left + width] == lab_idx).view(np.uint8)
+            pair = _extract_line_from_component_roi(mask, cfg.endpoint_mode, left, top)
             if pair is not None:
                 lines.append(pair)
         lines = dedup_lines(lines, cfg, local_components)

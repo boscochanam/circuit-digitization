@@ -30,6 +30,7 @@ from collections import defaultdict
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
+from wire_detection.core import wire_fast as WF
 from wire_detection.core.join_graph import build_endpoint_graph, estimate_scale, extend_wires
 from wire_detection.core.netlist import Netlist, NetNode
 
@@ -143,8 +144,12 @@ def degree_budget_completion(wires, components, std_pins, relax_witness=True,
     pin_pos = {(p.component_idx, p.pin_name): (float(p.x), float(p.y)) for p in std_pins}
 
     root_comps = defaultdict(set)
+    pin_roots = {}
     for p in std_pins:
-        root_comps[find((p.component_idx, p.pin_name))].add(p.component_idx)
+        k = (p.component_idx, p.pin_name)
+        rk = find(k)
+        pin_roots[k] = rk
+        root_comps[rk].add(p.component_idx)
 
     def is_inert(ci):
         t = comp_type.get(ci)
@@ -156,44 +161,40 @@ def degree_budget_completion(wires, components, std_pins, relax_witness=True,
         if is_inert(ci):
             continue
         k = (ci, p.pin_name)
-        if root_comps[find(k)] == {ci}:
+        if root_comps[pin_roots[k]] == {ci}:
             floating.append(k)
     if not floating:
         return netlist_from_uf(std_pins, parent, base_netlist=basenl)
 
-    wends = [((float(a[0]), float(a[1])), (float(b[0]), float(b[1]))) for (a, b) in wires]
+    wends = np.array([((float(a[0]), float(a[1])), (float(b[0]), float(b[1]))) for (a, b) in wires], dtype=np.float64).reshape(-1, 2, 2)
 
-    def witness_cost(fp_key, tg_key):
-        fx, fy = pin_pos[fp_key]; tx, ty = pin_pos[tg_key]
-        best = float("inf")
-        for (e0, e1) in wends:
-            m1 = max(math.hypot(e0[0] - fx, e0[1] - fy), math.hypot(e1[0] - tx, e1[1] - ty))
-            m2 = max(math.hypot(e0[0] - tx, e0[1] - ty), math.hypot(e1[0] - fx, e1[1] - fy))
-            m = min(m1, m2)
-            if m <= reach and m < best:
-                best = m
-        return best
-
+    pin_items = list(pin_pos.items())
+    pin_keys = [k for k, _v in pin_items]
+    pin_xy = np.array([[v[0], v[1]] for _k, v in pin_items], dtype=np.float64).reshape(-1, 2)
+    pin_comp_arr = np.array([k[0] for k in pin_keys], dtype=np.int64)
+    root_ids = {}
+    for k in pin_keys:
+        root_ids.setdefault(pin_roots[k], len(root_ids))
+    pin_root_arr = np.array([root_ids[pin_roots[k]] for k in pin_keys], dtype=np.int64)
+    key_pos = {k: i for i, k in enumerate(pin_keys)}
+    fp_pin_idx = np.array([key_pos[fp] for fp in floating], dtype=np.int64)
+    f_arr, t_arr, wc_arr, d_arr = WF.completion_candidates(
+        wends, pin_xy, pin_comp_arr, pin_root_arr, fp_pin_idx, float(reach),
+    )
     targets = []; target_index = {}; edges = []
-    fp_index = {fp: i for i, fp in enumerate(floating)}
-    for fp in floating:
-        fci = fp[0]; fx, fy = pin_pos[fp]
-        for tg, (tx, ty) in pin_pos.items():
-            if tg[0] == fci or find(tg) == find(fp):
+    for q in range(len(f_arr)):
+        wc = float(wc_arr[q])
+        d = float(d_arr[q])
+        if wc == float("inf"):
+            if not relax_witness:
                 continue
-            d = math.hypot(tx - fx, ty - fy)
-            if d > reach:
-                continue
-            wc = witness_cost(fp, tg)
-            if wc == float("inf"):
-                if not relax_witness:
-                    continue
-                cost = d
-            else:
-                cost = wc
-            if tg not in target_index:
-                target_index[tg] = len(targets); targets.append(tg)
-            edges.append((fp_index[fp], target_index[tg], cost))
+            cost = d
+        else:
+            cost = wc
+        tk = pin_keys[int(t_arr[q])]
+        if tk not in target_index:
+            target_index[tk] = len(targets); targets.append(tk)
+        edges.append((int(f_arr[q]), target_index[tk], cost))
     if not edges:
         return netlist_from_uf(std_pins, parent, base_netlist=basenl)
 
