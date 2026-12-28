@@ -73,6 +73,14 @@ do not preserve aspect ratio; 14 of the 31 are also flipped or rotated, and 16 o
 are CGHD binary stroke maps, not photographs. The held-out benchmark uses the original CGHD
 photographs, and most of the 0.890 → 0.711 drop comes from that change of input.
 
+## Speed (v1.2.0)
+
+The inner loops of wire extraction and joining are compiled with Numba. The method and its results
+do not change: wires and pin assignments are identical on all 616 stored comparison cases. The
+median time for wire extraction plus joining, without the component detector, went from 83 ms to
+18 ms per image on a laptop CPU. The first run compiles for a few seconds. The browser demo keeps
+the uncompiled code.
+
 ## Quickstart
 
 Requires Python >= 3.13 and [uv](https://docs.astral.sh/uv/).

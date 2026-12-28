@@ -27,6 +27,15 @@ const files = [
 const entries = Object.fromEntries(
   files.map((f) => [f.split("\\").join("/"), readFileSync(join(repo, f))]),
 );
+// Numba does not run in the browser: use the uncompiled originals (v1.1.0 code, same results).
+for (const f of [
+  "core/completion.py",
+  "core/join_graph.py",
+  "core/netlist.py",
+  "benchmark/experiment_harness.py",
+])
+  entries[`wire_detection/${f}`] = readFileSync(join(demo, "py/uncompiled/wire_detection", f));
+delete entries["wire_detection/core/wire_fast.py"];
 entries["assist.py"] = readFileSync(join(demo, "py/assist.py"));
 // Import-only stand-in; see py/stubs/skimage/__init__.py.
 for (const f of ["__init__.py", "morphology.py"])

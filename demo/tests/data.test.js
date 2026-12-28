@@ -199,8 +199,10 @@ for (const { value: example, path } of examples) {
       "Missing pipeline source hashes",
     );
     for (const [source, hash] of Object.entries(audit.pipeline_source_sha256)) {
+      // The demo runs the uncompiled originals of these files (Numba does not run in a browser).
+      const original = resolve(repoRoot, "demo/py/uncompiled", source);
       assert.equal(
-        textSha256(resolve(repoRoot, source)),
+        textSha256(existsSync(original) ? original : resolve(repoRoot, source)),
         hash,
         `Pipeline source hash mismatch: ${source}`,
       );
